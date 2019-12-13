@@ -1,4 +1,19 @@
-# Project journal for fp2md
+# Project journal for fm2md
 
+Time to tidy this up and extend it a little.
 
+I will stop supporting Python2.7, which is reaching its end of life.
+
+I also need to fix a bug which cropped up when reusing some of the code in another project,
+which I will support by creating some extra unit and e2e (end-to-end) tests.
+
+The I'll get automated tests running on Travis and package the project up for PyPi.
+
+## Saturday 24 August 2019
+
+I'm not sure why I created a copy script rather than copying image files to the target direcory.
+
+I will replace the script generation bu code that copies.
+
+Before that I will set up some simpler tests with their associated maps.
 
