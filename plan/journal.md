@@ -1,4 +1,4 @@
-# Project journal for fm2md
+# Project journal for fp2md
 
 Time to tidy this up and extend it a little.
 
@@ -16,4 +16,15 @@ I'm not sure why I created a copy script rather than copying image files to the 
 I will replace the script generation bu code that copies.
 
 Before that I will set up some simpler tests with their associated maps.
+
+## Monday 16 December 2019
+
+Now forked from fm2md. This version supports markua and Python 3.7
+
+### Tasks
+
+1. Reverse-engineer a map from existing content.
+    1. Export skeleton as text
+    1. Manually add and enrich
+1. Create a diff between a map and content,
 
