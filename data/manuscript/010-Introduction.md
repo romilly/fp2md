@@ -2,7 +2,7 @@
 
 {frontmatter}
 
-Preface
+# Preface
 
 Explorer Hat Tricks - *Learning by Discovery*
 
