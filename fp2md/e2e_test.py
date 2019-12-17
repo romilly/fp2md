@@ -3,7 +3,7 @@ import shutil
 from unittest import TestCase
 import unittest
 from hamcrest import assert_that, contains_string
-from fp2md.convert import Converter
+from fp2md.convert import Converter, convert
 from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
@@ -42,7 +42,6 @@ class ConverterTest(TestCase):
     def setUp(self) -> None:
         prepare_test_directories()
 
-
     def test_converts_simple_map(self):
         test_map = 'MyBook.mm'
         self.convert_test_map(test_map)
@@ -55,7 +54,7 @@ class ConverterTest(TestCase):
         source = join(DATA_DIRECTORY, test_map)
         target = join(TEST_DIRECTORY, test_map)
         shutil.copy(source, target)
-        Converter(test_map, TEST_DIRECTORY)
+        convert(test_map, TEST_DIRECTORY)
 
 
 if __name__ == '__main__':

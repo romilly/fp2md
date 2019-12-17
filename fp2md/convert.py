@@ -187,13 +187,8 @@ class Converter():
             for child in node:
                 self.convert_node(child, depth + 1)
 
-    def __init__(self, path_to_map: str, directory : str = None, formatter : MapFormatter = None):
+    def __init__(self, path_to_map: str,  formatter : MapFormatter):
         self.map_xml = read_file(path_to_map)
-        if directory is None:
-            directory = os.path.split(path_to_map)[0]
-        if formatter is None:
-            formatter = LeanpubFormatter(directory)
-            # TODO: code smell
         self.formatter = formatter
         self.html_converter = HTML2Text(out=self.formatter.append_text)
 
@@ -221,6 +216,14 @@ class Converter():
             return None
         return attributes[0].get('VALUE')
 
+def convert(path_to_map, target_dir=None, formatter=None):
+    if target_dir is None:
+        target_dir = os.path.split(path_to_map)[0]
+    if formatter is None:
+        formatter = LeanpubFormatter(target_dir)
+    Converter(path_to_map, formatter)
+
+
 
 if __name__ == '__main__':
     if len(argv) < 2 or len(argv) > 3:
@@ -231,4 +234,3 @@ if __name__ == '__main__':
     else:
         targetDir=None
     converter = Converter(path, targetDir)
-   # converter.convert_map(path, targetDir)
