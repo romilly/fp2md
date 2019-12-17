@@ -57,7 +57,7 @@ class Link:
 
 class MapFormatter(ABC):
     @abstractmethod
-    def append_heading(self, text: str) -> None:
+    def append_heading(self, depth: int, text: str) -> None:
         pass
 
     @abstractmethod
@@ -92,8 +92,8 @@ class BranchListingFormatter(MapFormatter):
     def add_image(self, link):
         pass
 
-    def append_heading(self, text: str) -> None:
-        self._branches.append(text)
+    def append_heading(self, depth: int, text: str) -> None:
+        self._branches.append('%s %s' % (depth * '#', text))
 
     def add_http_link(self, link: Link):
         pass
@@ -184,8 +184,8 @@ class LeanpubFormatter(MapFormatter):
         self.image_dir =  'images/'
         self.relative_dir = os.path.join(target_dir, 'manuscript','images/')
 
-    def append_heading(self, text):
-        self.writer.write(text)
+    def append_heading(self, depth: int, text: str):
+        self.writer.write('\n\n%s %s\n\n' % (depth * '#', text))
 
     def append_text(self, text):
         self.writer.write(text)
@@ -216,7 +216,7 @@ class Converter():
 
     def convert_node_contents(self, depth, node):
         if node.get('TEXT'):
-            self.formatter.append_heading('\n\n%s%s\n\n' % (depth * '#', node.get('TEXT')))
+            self.formatter.append_heading(depth, node.get('TEXT'))
         if node.get('LINK'):
             width = self.get_attribute(node, 'width')
             title = self.get_attribute(node, 'title')

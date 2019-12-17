@@ -30,7 +30,7 @@ def find_paths():
             cited_files.append(md_path)
             if not os.path.isfile(md_path):
                 missing_files.append(md_path)
-    for fname in os.listdir('data/manuscript'):
+    for fname in sorted(os.listdir('data/manuscript')):
         fpath = os.path.join('data/manuscript', fname)
         if fname.endswith('.md'):
             if fpath not in cited_files:
@@ -46,10 +46,14 @@ def find_paths():
                         headings.append(line.strip())
     formatter = BranchListingFormatter()
     Converter('data/manuscript/contents.mm', formatter=formatter)
+    branches = zip(headings, formatter.branches())
+    # for (expected, actual) in branches:
+    #     if expected != actual:
+    #         print('%s is not %s' % (expected, actual))
+    #         break
+    return (missing_files, extra_files, cited_files, branches)
 
-        #             indent = (line.index(' ')-1) * ' '
-        #             branch = pattern.sub('', line).strip()
-        #             print('%s%s' % (indent, branch))
-    return (missing_files, extra_files, cited_files, headings)
+mf , ef, c, branches = find_paths()
 
-print(find_paths())
+for (expected, actual) in branches:
+    print(expected, actual)

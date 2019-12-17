@@ -45,8 +45,8 @@ class ConverterTest(TestCase):
     def test_converts_simple_map(self):
         test_map = 'MyBook.mm'
         self.convert_test_map(test_map)
-        check_file_contains('Chapter0.md', '{frontmatter}\n\n#Introduction\n\n', 'This is a test book')
-        check_file_contains('Chapter1.md', '\n\n{mainmatter}\n\n#Chapter One\n\n\n\nText for chapter one \n')
+        check_file_contains('Chapter0.md', '{frontmatter}\n\n# Introduction\n\n', 'This is a test book')
+        check_file_contains('Chapter1.md', '\n\n{mainmatter}\n\n# Chapter One\n\n\n\nText for chapter one \n')
         check_file_contains('Book.txt', 'Chapter0.md', 'Chapter1.md','Chapter2.md')
         check_image('road_sign.png')
 
