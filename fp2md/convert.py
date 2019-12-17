@@ -187,7 +187,7 @@ class Converter():
             for child in node:
                 self.convert_node(child, depth + 1)
 
-    def convert_map(self, path_to_map: str, directory : str = None, formatter : MapFormatter = None):
+    def __init__(self, path_to_map: str, directory : str = None, formatter : MapFormatter = None):
         self.map_xml = read_file(path_to_map)
         if directory is None:
             directory = os.path.split(path_to_map)[0]
@@ -230,5 +230,5 @@ if __name__ == '__main__':
         targetDir = argv[2]
     else:
         targetDir=None
-    converter = Converter()
-    converter.convert_map(path, targetDir)
+    converter = Converter(path, targetDir)
+   # converter.convert_map(path, targetDir)

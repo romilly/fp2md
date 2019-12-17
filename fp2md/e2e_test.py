@@ -41,7 +41,7 @@ def check_image(image_name):
 class ConverterTest(TestCase):
     def setUp(self) -> None:
         prepare_test_directories()
-        self.converter = Converter()
+
 
     def test_converts_simple_map(self):
         test_map = 'MyBook.mm'
@@ -55,7 +55,7 @@ class ConverterTest(TestCase):
         source = join(DATA_DIRECTORY, test_map)
         target = join(TEST_DIRECTORY, test_map)
         shutil.copy(source, target)
-        self.converter.convert_map(test_map, TEST_DIRECTORY)
+        Converter(test_map, TEST_DIRECTORY)
 
 
 if __name__ == '__main__':
