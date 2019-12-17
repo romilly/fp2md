@@ -57,6 +57,10 @@ class Link:
 
 class MapFormatter(ABC):
     @abstractmethod
+    def append_heading(self, text: str) -> None:
+        pass
+
+    @abstractmethod
     def append_text(self, text: str) -> None:
         pass
 
@@ -79,6 +83,35 @@ class MapFormatter(ABC):
     @abstractmethod
     def add_image(self, link):
         pass
+
+
+class BranchListingFormatter(MapFormatter):
+    def __init__(self):
+        self._branches = []
+
+    def add_image(self, link):
+        pass
+
+    def append_heading(self, text: str) -> None:
+        self._branches.append(text)
+
+    def add_http_link(self, link: Link):
+        pass
+
+    def close(self):
+        pass
+
+    def add_link(self, image_location, width, image_title=''):
+        pass
+
+    def append_text(self, text: str) -> None:
+        pass
+
+    def chapter(self):
+        pass
+
+    def branches(self):
+        return self._branches
 
 
 class LinkHandler(ABC):
@@ -151,6 +184,9 @@ class LeanpubFormatter(MapFormatter):
         self.image_dir =  'images/'
         self.relative_dir = os.path.join(target_dir, 'manuscript','images/')
 
+    def append_heading(self, text):
+        self.writer.write(text)
+
     def append_text(self, text):
         self.writer.write(text)
 
@@ -165,9 +201,22 @@ class LeanpubFormatter(MapFormatter):
 
 
 class Converter():
+    def __init__(self, path_to_map: str,  formatter : MapFormatter):
+        self.map_xml = read_file(path_to_map)
+        self.formatter = formatter
+        self.html_converter = HTML2Text(out=self.formatter.append_text)
+
+        fm = etree.XML(self.map_xml)
+        root = fm.find('node')
+        for node in root:
+            self.chapter()
+            self.convert_node(node)
+        self.chapter()
+        self.formatter.close()
+
     def convert_node_contents(self, depth, node):
         if node.get('TEXT'):
-            self.formatter.append_text('\n\n%s%s\n\n' % (depth * '#', node.get('TEXT')))
+            self.formatter.append_heading('\n\n%s%s\n\n' % (depth * '#', node.get('TEXT')))
         if node.get('LINK'):
             width = self.get_attribute(node, 'width')
             title = self.get_attribute(node, 'title')
@@ -186,19 +235,6 @@ class Converter():
         if len(node):
             for child in node:
                 self.convert_node(child, depth + 1)
-
-    def __init__(self, path_to_map: str,  formatter : MapFormatter):
-        self.map_xml = read_file(path_to_map)
-        self.formatter = formatter
-        self.html_converter = HTML2Text(out=self.formatter.append_text)
-
-        fm = etree.XML(self.map_xml)
-        root = fm.find('node')
-        for node in root:
-            self.chapter()
-            self.convert_node(node)
-        self.chapter()
-        self.formatter.close()
 
     def convert_html_in(self, node):
         rich_content = node.find('richcontent')
@@ -233,4 +269,4 @@ if __name__ == '__main__':
         targetDir = argv[2]
     else:
         targetDir=None
-    converter = Converter(path, targetDir)
+    convert(path, targetDir)

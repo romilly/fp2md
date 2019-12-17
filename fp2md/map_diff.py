@@ -14,11 +14,14 @@ Measure
 import os
 import re
 
+from convert import BranchListingFormatter, Converter
+
 
 def find_paths():
     missing_files = []
     extra_files = []
     cited_files = []
+    headings = []
     with open('data/manuscript/Book.txt') as book:
         pattern = re.compile('^#+')
         for row in book:
@@ -29,15 +32,24 @@ def find_paths():
                 missing_files.append(md_path)
     for fname in os.listdir('data/manuscript'):
         fpath = os.path.join('data/manuscript', fname)
-        if fname.endswith('.md') and fpath not in cited_files:
-            extra_files.append(fpath)
+        if fname.endswith('.md'):
+            if fpath not in cited_files:
+                extra_files.append(fpath)
+
     # check headings match branches
-        # with open(md_path) as chapter_text:
-        #     for line in chapter_text:
-        #         if line.startswith('#'):
+    #   find all headings
+    #   find all branches and convert to headings
+    #   compare and diff
+            with open(fpath) as chapter_text:
+                for line in chapter_text:
+                    if line.startswith('#'):
+                        headings.append(line.strip())
+    formatter = BranchListingFormatter()
+    Converter('data/manuscript/contents.mm', formatter=formatter)
+
         #             indent = (line.index(' ')-1) * ' '
         #             branch = pattern.sub('', line).strip()
         #             print('%s%s' % (indent, branch))
-    return (missing_files, extra_files, cited_files)
+    return (missing_files, extra_files, cited_files, headings)
 
 print(find_paths())
