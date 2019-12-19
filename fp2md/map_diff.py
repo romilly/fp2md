@@ -13,11 +13,36 @@ Measure
 
 import os
 import re
+import sys
 
 from convert import BranchListingFormatter, Converter
 
 
-def find_paths():
+def diff(left, right, out=sys.stdout):
+    print('\nMissing\n')
+    for l in left:
+        if l not in right:
+            print(l)
+    print('\nUnexpected\n')
+    for r in right:
+        if r not in left:
+            print(r)
+
+
+def dir_diff(source_directory, expected_filenames):
+    d = os.path.join('data/manuscript', source_directory)
+    if not os.path.isdir(d):
+        print('\ndirectory %s missing' % d)
+        return
+    actual_filenames = os.listdir(d)
+    print('')
+    print(source_directory)
+    print('')
+    diff(expected_filenames, actual_filenames)
+    print('')
+
+
+def map_diff():
     missing_files = []
     extra_files = []
     cited_files = []
@@ -46,14 +71,13 @@ def find_paths():
                         headings.append(line.strip())
     formatter = BranchListingFormatter()
     Converter('data/manuscript/contents.mm', formatter=formatter)
-    branches = zip(headings, formatter.branches())
-    # for (expected, actual) in branches:
-    #     if expected != actual:
-    #         print('%s is not %s' % (expected, actual))
-    #         break
-    return (missing_files, extra_files, cited_files, branches)
+    diff(headings, formatter.branches())
+    dir_diff('resources',formatter.images)
+    dir_diff('code',formatter.code)
+    dir_diff('videos',formatter.images)
+    return
 
-mf , ef, c, branches = find_paths()
+map_diff()
 
-for (expected, actual) in branches:
-    print(expected, actual)
+
+

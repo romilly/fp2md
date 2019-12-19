@@ -19,7 +19,7 @@ Before that I will set up some simpler tests with their associated maps.
 
 ## Monday 16 December 2019
 
-Now forked from fm2md. This version supports markua and Python 3.7
+Now forked from fm2md. This version will support `markua` and Python 3.7
 
 ### Tasks
 
@@ -27,4 +27,24 @@ Now forked from fm2md. This version supports markua and Python 3.7
     1. Export skeleton as text
     1. Manually add and enrich
 1. Create a diff between a map and content,
+
+
+## Thursday 19 December 2019
+
+I need to get back to adding content.
+
+I'll add reports showing missing or unexpected:
+
+1. topics
+1. local jpg, svg, png, py and sh files
+
+jpg, svg and png should be in resources sub-directory 
+py, sh files should be in code subdirectory
+videos should be in ../videos directory
+
+Coding:
+
+1. report missing directories to stderr
+1. 
+
 

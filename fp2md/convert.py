@@ -88,6 +88,9 @@ class MapFormatter(ABC):
 class BranchListingFormatter(MapFormatter):
     def __init__(self):
         self._branches = []
+        self.images = []
+        self.code = []
+        self.videos = []
 
     def add_image(self, link):
         pass
@@ -96,7 +99,14 @@ class BranchListingFormatter(MapFormatter):
         self._branches.append('%s %s' % (depth * '#', text))
 
     def add_http_link(self, link: Link):
-        pass
+        text = link.link_text
+        if text.startswith('http'):
+            return
+        if text.endswith('.py') or text.endswith('.sh'):
+            self.code.append(text)
+            return
+        if text[:-4] in ['.jpg','.svg','.png']:
+            self.images.append(text)
 
     def close(self):
         pass
