@@ -56,6 +56,9 @@ class Link:
 
 
 class MapFormatter(ABC):
+    def __init__(self):
+        self.link_handler = NullHandler(self)
+
     @abstractmethod
     def append_heading(self, depth: int, text: str) -> None:
         pass
@@ -68,9 +71,8 @@ class MapFormatter(ABC):
     def chapter(self):
         pass
 
-    @abstractmethod
-    def add_link(self, image_location, width, image_title=''):
-        pass
+    def add_link(self, link_path, width, image_title=''):
+        self.link_handler.handle(Link(link_path))
 
     @abstractmethod
     def close(self):
@@ -82,36 +84,53 @@ class MapFormatter(ABC):
 
     @abstractmethod
     def add_image(self, link):
+        pass
+
+    def add_code(self, link):
+        pass
+
+    def add_video(self, link):
         pass
 
 
 class BranchListingFormatter(MapFormatter):
     def __init__(self):
+        MapFormatter.__init__(self)
+        self.link_handler = HttpLinkHandler(self)
+        VideoHandler(self).after(CodeHandler(self)).after(ImageHandler(self)).after(self.link_handler)
         self._branches = []
-        self.images = []
-        self.code = []
-        self.videos = []
+        self._images = []
+        self._code = []
+        self._videos = []
+
+    def add_videos(self, link):
+        self._videos.append(link.link_text)
+
+    def add_code(self, link):
+        self._code.append(link.link_text)
 
     def add_image(self, link):
-        pass
+        self._images.append(link.link_text)
+
+    def add_video(self, link):
+        self._videos.append(link.link_text)
+
+    def images(self):
+        return self._images
+
+    def code(self):
+        return self._code
+
+    def videos(self):
+        return self._videos
 
     def append_heading(self, depth: int, text: str) -> None:
         self._branches.append('%s %s' % (depth * '#', text))
 
     def add_http_link(self, link: Link):
-        text = link.link_text
-        if text.startswith('http'):
-            return
-        if text.endswith('.py') or text.endswith('.sh'):
-            self.code.append(text)
-            return
-        if text[:-4] in ['.jpg','.svg','.png']:
-            self.images.append(text)
+        return
 
     def close(self):
-        pass
-
-    def add_link(self, image_location, width, image_title=''):
         pass
 
     def append_text(self, text: str) -> None:
@@ -131,6 +150,9 @@ class LinkHandler(ABC):
 
     def next_handler(self, handler: 'LinkHandler'):
         self._next_handler = handler
+
+    def after(self, handler: 'LinkHandler'):
+        handler.next_handler(self)
         return handler
 
     def handle(self, link: Link):
@@ -139,9 +161,8 @@ class LinkHandler(ABC):
         else:
             self.pass_the_buck(link)
 
-    @abstractmethod
     def can_handle(self, link: Link):
-        pass
+        return False
 
     @abstractmethod
     def format(self, link):
@@ -151,6 +172,14 @@ class LinkHandler(ABC):
         if self._next_handler is None:
             raise ValueError('cannot handle link %s' % link.link_text)
         self._next_handler.handle(link)
+
+
+class NullHandler(LinkHandler):
+    def format(self, link):
+        pass
+
+    def can_handle(self, link: Link):
+        return True
 
 
 class HttpLinkHandler(LinkHandler):
@@ -168,10 +197,42 @@ class ImageHandler(LinkHandler):
 
     def can_handle(self, link: Link):
         path, extension = os.path.splitext(link.link_text)
-        return extension in '.png','.jpg','.jpeg','.gif','.bmp','.svg'
+        return extension in ['.png','.jpg','.jpeg','.gif','.bmp','.svg']
+
+
+class CodeHandler(LinkHandler):
+    def format(self, link):
+        self.formatter.add_code(link)
+
+    def can_handle(self, link: Link):
+        path, extension = os.path.splitext(link.link_text)
+        return extension in ['.py','.sh']
+
+
+class VideoHandler(LinkHandler):
+
+    def format(self, link):
+        self.formatter.add_video(link)
+
+    def can_handle(self, link: Link):
+        path, extension = os.path.splitext(link.link_text)
+        return extension == '.mp4'
 
 
 class LeanpubFormatter(MapFormatter):
+    def __init__(self, target_dir, writer = None):
+        MapFormatter.__init__(self)
+        self.target_dir = target_dir
+        self.link_handler = HttpLinkHandler(self)
+        VideoHandler(self).after(CodeHandler(self)).after(ImageHandler(self)).after(self.link_handler)
+        # self.link_handler.before(ImageHandler(self)).before(CodeHandler(self)).before(VideoHandler(self))
+        if writer is None:
+            self.writer = FileWriter(target_dir)
+        else:
+            self.writer = writer
+        self.image_dir =  'images/'
+        self.relative_dir = os.path.join(target_dir, 'manuscript','images/')
+
     def add_image(self, link):
         curent_image_path = link.link_text
         image_file_name = os.path.split(curent_image_path)[1]
@@ -180,19 +241,8 @@ class LeanpubFormatter(MapFormatter):
         if target_image_path != curent_image_path:
             shutil.copy(curent_image_path, target_image_path)
 
-
     def add_http_link(self, link: Link):
         self.append_text('[](%s)' % link.link_text)
-
-    def __init__(self, target_dir, writer = None):
-        self.target_dir = target_dir
-        self.link_handler = HttpLinkHandler(self).next_handler(ImageHandler(self))
-        if writer is None:
-            self.writer = FileWriter(target_dir)
-        else:
-            self.writer = writer
-        self.image_dir =  'images/'
-        self.relative_dir = os.path.join(target_dir, 'manuscript','images/')
 
     def append_heading(self, depth: int, text: str):
         self.writer.write('\n\n%s %s\n\n' % (depth * '#', text))

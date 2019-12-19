@@ -3,7 +3,7 @@
 <node TEXT="HAT Tricks&#xa;Master" FOLDED="false" ID="ID_114982905" CREATED="1576519890567" MODIFIED="1576603482546" LINK="../plan/hat-book.mm">
 <edge STYLE="bezier" WIDTH="thin"/>
 <hook NAME="MapStyle">
-    <properties fit_to_viewport="false;" show_icon_for_attributes="true" show_note_icons="true"/>
+    <properties show_icon_for_attributes="true" fit_to_viewport="false;" show_note_icons="true"/>
 
 <map_styles>
 <stylenode LOCALIZED_TEXT="styles.root_node" STYLE="oval" UNIFORM_SHAPE="true" VGAP_QUANTITY="24.0 pt">
@@ -57,7 +57,9 @@
 </map_styles>
 </hook>
 <node TEXT="Preface" POSITION="right" ID="ID_585144837" CREATED="1576519920317" MODIFIED="1576519920317">
-<node TEXT="About the author" ID="ID_1574566146" CREATED="1576519920317" MODIFIED="1576519920317"/>
+<node TEXT="About the author" ID="ID_1574566146" CREATED="1576519920317" MODIFIED="1576519920317">
+<node TEXT="" ID="ID_1471818482" CREATED="1576759222240" MODIFIED="1576759233291" LINK="romilly.jpg"/>
+</node>
 </node>
 <node TEXT="How to have fun with this book" POSITION="right" ID="ID_1641604265" CREATED="1576519920317" MODIFIED="1576519920317">
 <node TEXT="The Raspberry Pi" ID="ID_604068507" CREATED="1576519920319" MODIFIED="1576519920319"/>

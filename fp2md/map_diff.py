@@ -77,9 +77,9 @@ def map_diff():
     formatter = BranchListingFormatter()
     Converter(os.path.join(MANUSCRIPT_PATH, 'contents.mm'), formatter=formatter)
     diff('headings', headings, formatter.branches())
-    dir_diff('resources',formatter.images)
-    dir_diff('code',formatter.code)
-    dir_diff('videos',formatter.images)
+    dir_diff('resources',formatter.images())
+    dir_diff('code',formatter.code())
+    dir_diff('../videos',formatter.videos())
     return
 
 if __name__ == '__main__':
