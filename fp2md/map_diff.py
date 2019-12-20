@@ -59,12 +59,12 @@ def map_diff():
             md_path = os.path.join(MANUSCRIPT_PATH, md_file)
             cited_files.append(md_path)
             if not os.path.isfile(md_path):
-                missing_files.append(md_path)
+                print('%s file is missing' % md_path)
     for fname in sorted(os.listdir(MANUSCRIPT_PATH)):
         fpath = os.path.join(MANUSCRIPT_PATH, fname)
         if fname.endswith('.md'):
             if fpath not in cited_files:
-                extra_files.append(fpath)
+                print('unexpected file %s not in Book.txt' % fname)
 
     # check headings match branches
     #   find all headings

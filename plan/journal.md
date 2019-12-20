@@ -42,9 +42,9 @@ jpg, svg and png should be in resources sub-directory
 py, sh files should be in code subdirectory
 videos should be in ../videos directory
 
-Coding:
+Tomorrow:
 
-1. report missing directories to stderr
-1. 
+replace `depth` with `context` (text on nodes from route to branch) soi I can more easily spot what's missing
+spot links in mindmap but not in md text, and generate a structure map from the mind map.
 
 
