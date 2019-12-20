@@ -225,7 +225,6 @@ class LeanpubFormatter(MapFormatter):
         self.target_dir = target_dir
         self.link_handler = HttpLinkHandler(self)
         VideoHandler(self).after(CodeHandler(self)).after(ImageHandler(self)).after(self.link_handler)
-        # self.link_handler.before(ImageHandler(self)).before(CodeHandler(self)).before(VideoHandler(self))
         if writer is None:
             self.writer = FileWriter(target_dir)
         else:
@@ -234,12 +233,12 @@ class LeanpubFormatter(MapFormatter):
         self.relative_dir = os.path.join(target_dir, 'manuscript', 'images')
 
     def add_image(self, link, context: List[str]):
-        curent_image_path = link.link_text
-        image_file_name = os.path.split(curent_image_path)[1]
+        current_image_path = link.link_text
+        image_file_name = os.path.split(current_image_path)[1]
         target_image_path = os.path.join(self.target_dir, 'manuscript', 'images', image_file_name)
         self.writer.write('\n![%s](%s)\n\n' % (link.title, target_image_path))
-        if target_image_path != curent_image_path:
-            shutil.copy(curent_image_path, target_image_path)
+        if target_image_path != current_image_path:
+            shutil.copy(current_image_path, target_image_path)
 
     def add_http_link(self, link: Link, context: List[str]):
         self.append_text('[](%s)' % link.link_text, context)
