@@ -10,11 +10,13 @@ class Author(MapVisitor):
         MapVisitor.__init__(self)
         self.filer = filer
         self.writer = ChapterWriter(self.filer)
+        self.chapter_number = 1
 
     def convert_node_contents(self, node: Element, parent: Element, depth: int):
         text = node.get('TEXT')
         if depth == 0:
-            self.writer.chapter(text)
+            self.writer.chapter(text, self.chapter_number)
+            self.chapter_number += 1
         link_text = self.get_link_text(node)
         if link_text is not None:
             self.writer.write(link_text)

@@ -4,13 +4,14 @@ from io import StringIO
 
 
 class Chapter:
-    def __init__(self, title: str):
+    def __init__(self, title: str, number: int):
         self.title = title
+        self.number = number
         self._contents = StringIO()
 
     def file_name(self):
         name =  self.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','_')
-        return '%s.md' % name
+        return '%02d0-%s.md' % (self.number, name)
 
     def write(self, text: str):
         self._contents.write(text)
@@ -54,9 +55,9 @@ class ChapterWriter:
     def write(self, text):
         self.current_chapter.write(text)
 
-    def chapter(self, title: str):
+    def chapter(self, title: str, number: int):
         self.flush_chapter()
-        self.current_chapter = Chapter(title)
+        self.current_chapter = Chapter(title, number)
         return self.current_chapter
 
     def flush_chapter(self):

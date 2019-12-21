@@ -16,12 +16,23 @@ class AuthorTestCase(unittest.TestCase):
         assert_that(self.author.heading('bar', 1), equal_to('## bar\n'))
 
     def test_files_chapters(self):
-        map = "<map><node><node TEXT='Introduction'><node TEXT='About the author'/></node></node></map>"
+        # map = "<map><node><node TEXT='Introduction'><node TEXT='About the author'/></node></node></map>"
+        map = """
+            <map>
+                <node>
+                    <node TEXT='Introduction'>
+                        <node TEXT='About the author'/>
+                    </node>
+                    <node TEXT='Interesting stuff'/>
+                </node>
+            </map>"""
         self.author.visit(map)
-        self.assertEqual(1, len(self.filer.chapters()))
-        contents = self.filer.chapters()['Introduction.md']
+        self.assertEqual(2, len(self.filer.chapters()))
+        contents = self.filer.chapters()['010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
+        contents = self.filer.chapters()['020-Interesting_stuff.md']
+        assert_that(contents, contains_string('# Interesting stuff'))
 
     def test_files_http_link(self):
         map = """
@@ -33,7 +44,7 @@ class AuthorTestCase(unittest.TestCase):
                 </node>
             </map>"""
         self.author.visit(map)
-        contents = self.filer.chapters()['Introduction.md']
+        contents = self.filer.chapters()['010-Introduction.md']
         assert_that(contents, contains_string('[Romilly](author.jpg)'))
 
 

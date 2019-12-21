@@ -44,7 +44,13 @@ videos should be in ../videos directory
 
 Tomorrow:
 
-replace `depth` with `context` (text on nodes from route to branch) soi I can more easily spot what's missing
+replace `depth` with `context` (text on nodes from route to branch) so I can more easily spot what's missing
 spot links in mindmap but not in md text, and generate a structure map from the mind map.
 
+
+## Saturday 21 December 2019
+
+I've done a re-write which is much simpler and has more thorough tests.
+
+There's a bit more to do; I'll finish it tomorrow or Monday.
 

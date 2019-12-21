@@ -12,7 +12,7 @@ class ChapterTestCase(unittest.TestCase):
         self.check_name_from_title("What's that", 'Whats_that.md')
 
     def check_name_from_title(self, title, name):
-        chapter = Chapter(title)
+        chapter = Chapter(title, number)
         assert_that(chapter.file_name(), equal_to(name))
 
 

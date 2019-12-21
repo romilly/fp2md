@@ -11,6 +11,7 @@
 #     * % of artifacts present
 import os
 import re
+from typing import List
 
 from author import Author
 from chapterwriter import MockFiler
@@ -20,28 +21,63 @@ MANUSCRIPT_PATH = 'manuscript'
 CONTENT_PATH = os.path.join(MANUSCRIPT_PATH, 'contents.mm')
 
 
+def print_diff(category, items):
+    if len(items) > 0:
+        print('\n%s\n' % category)
+        for item in items: print(item)
+
+
+def list_diff(first, second):
+    return list([l for l in first if l not in second])
+
+
+def diff(title, left, right):
+    missing = list_diff(left, right)
+    unexpected = list_diff(right, left)
+    print_diffs(missing, title, unexpected)
+
+
+def print_diffs(missing, title, unexpected):
+    if len(missing) > 0 or len(unexpected) > 0:
+        print('\nDifferences found in %s!\n' % title)
+        print_diff('** Missing **', missing)
+        print_diff('** Unexpected **', unexpected)
+    else:
+        print('\nNo differences in %s :)\n' % title)
+
+
+def dir_diff(title: str, source_directory: str, expected_filenames: List[str]):
+    if not os.path.isdir(source_directory):
+        print('\ndirectory %s missing' % source_directory)
+        return
+    actual_filenames = os.listdir(source_directory)
+    diff(title, expected_filenames, actual_filenames)
+
+
 def map_diff():
     cited_files = []
-    headings = []
+    cited_paths = []
     with open(os.path.join(MANUSCRIPT_PATH, 'Book.txt')) as book:
         pattern = re.compile('^#+')
         for row in book:
             md_file = row.strip()
+            cited_files.append(md_file)
             md_path = os.path.join(MANUSCRIPT_PATH, md_file)
-            cited_files.append(md_path)
+            cited_paths.append(md_path)
             if not os.path.isfile(md_path):
                 print('%s file is missing' % md_path)
-    for fname in sorted(os.listdir(MANUSCRIPT_PATH)):
+    actual_files = sorted(os.listdir(MANUSCRIPT_PATH))
+    for fname in actual_files:
         fpath = os.path.join(MANUSCRIPT_PATH, fname)
         if fname.endswith('.md'):
-            if fpath not in cited_files:
+            if fpath not in cited_paths:
                 print('file %s is not in Book.txt' % fname)
     filer = MockFiler()
     author = Author(filer)
     author.visit(read(CONTENT_PATH))
-    chapters = {}
-    for chapter in filer.chapters():
-        chapters[chapter.title] = chapter.contents()
+    dir_diff('Mapped Chapters', MANUSCRIPT_PATH, filer.chapters().keys())
+
+
 
 
 if __name__ == '__main__':
