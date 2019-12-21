@@ -19,9 +19,7 @@ class AuthorTestCase(unittest.TestCase):
         map = "<map><node><node TEXT='Introduction'><node TEXT='About the author'/></node></node></map>"
         self.author.visit(map)
         self.assertEqual(1, len(self.filer.chapters()))
-        chapter1 = self.filer.chapters()[0]
-        assert_that(chapter1.title, equal_to('Introduction'))
-        contents = chapter1.contents()
+        contents = self.filer.chapters()['Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
 
@@ -35,7 +33,7 @@ class AuthorTestCase(unittest.TestCase):
                 </node>
             </map>"""
         self.author.visit(map)
-        contents = self.filer.chapters()[0].contents()
+        contents = self.filer.chapters()['Introduction.md']
         assert_that(contents, contains_string('[Romilly](author.jpg)'))
 
 

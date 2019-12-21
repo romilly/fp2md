@@ -1,7 +1,6 @@
 import os
 
 from lxml.etree import Element
-
 from chapterwriter import ChapterWriter, Filer
 from visitor import MapVisitor
 

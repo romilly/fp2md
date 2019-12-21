@@ -1,4 +1,4 @@
-import os
+import string
 from abc import ABC, abstractmethod
 from io import StringIO
 
@@ -7,6 +7,10 @@ class Chapter:
     def __init__(self, title: str):
         self.title = title
         self._contents = StringIO()
+
+    def file_name(self):
+        name =  self.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','_')
+        return '%s.md' % name
 
     def write(self, text: str):
         self._contents.write(text)
@@ -19,7 +23,7 @@ class Chapter:
 
 class Filer(ABC):
     @abstractmethod
-    def file(self, chapter: Chapter):
+    def file(self, file_name: str, chapter: Chapter):
         pass
 
 
@@ -27,16 +31,16 @@ class FSFiler(Filer):
     def __init__(self, target_directory: str = None):
         pass
 
-    def file(self, chapter):
+    def file(self, file_name, chapter):
         pass
 
 
 class MockFiler(Filer):
     def __init__(self):
-        self._chapters = []
+        self._chapters = {}
 
-    def file(self, chapter):
-        self._chapters.append(chapter)
+    def file(self, file_name, contents: str):
+        self._chapters[file_name] = contents
 
     def chapters(self):
         return self._chapters
@@ -57,5 +61,5 @@ class ChapterWriter:
 
     def flush_chapter(self):
         if self.current_chapter is not None:
-            self.filer.file(self.current_chapter)
+            self.filer.file(self.current_chapter.file_name(), self.current_chapter.contents())
 

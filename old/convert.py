@@ -73,7 +73,7 @@ class Heading:
     def breadcrumbs(self):
         if self.depth() == 0:
             return self.text
-        return '%s:%s' % (' > '.join(self.), self.text)
+        # return '%s:%s' % (' > '.join(self.), self.text)
 
     def depth(self):
         return self._depth
