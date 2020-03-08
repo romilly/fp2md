@@ -31,7 +31,7 @@ class AuthorTestCase(unittest.TestCase):
         contents = self.filer.chapters()['010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
-        contents = self.filer.chapters()['020-Interesting_stuff.md']
+        contents = self.filer.chapters()['020-Interesting-stuff.md']
         assert_that(contents, contains_string('# Interesting stuff'))
 
     def test_files_http_link(self):

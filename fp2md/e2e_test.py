@@ -24,7 +24,7 @@ def contents_of_manuscript(file_name):
     with open(path) as file_to_read:
         return file_to_read.read()
 
-# TODO: Add tests for image in right place, image title
+# TODO: Add tests for image in right place, image text
 
 
 def check_file_contains(chapter, *texts):

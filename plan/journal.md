@@ -7,7 +7,6 @@ I will stop supporting Python2.7, which is reaching its end of life.
 I also need to fix a bug which cropped up when reusing some of the code in another project,
 which I will support by creating some extra unit and e2e (end-to-end) tests.
 
-The I'll get automated tests running on Travis and package the project up for PyPi.
 
 ## Saturday 24 August 2019
 
@@ -20,6 +19,8 @@ Before that I will set up some simpler tests with their associated maps.
 ## Monday 16 December 2019
 
 Now forked from fm2md. This version will support `markua` and Python 3.7
+
+I've outlined the [authoring process](../authoring.md) that this supports
 
 ### Tasks
 
@@ -52,5 +53,30 @@ spot links in mindmap but not in md text, and generate a structure map from the 
 
 I've done a re-write which is much simpler and has more thorough tests.
 
-There's a bit more to do; I'll finish it tomorrow or Monday.
+There's a bit more to do.
+
+## Monday 23 December 2019
+
+Next, sort the file lists from Book.txt and the directory.
+
+After that, check resource links.
+
+
+## Saturday 28 December 2019
+
+Back after Xmas.
+
+Resources: priority is to look for image files cited in markdown and missing from the resources directory.
+
+But first: symlink from `~/bin` to `map_diff.py`
+
+## Sunday 08 March 2020
+
+In a senior more-than-a-moment I forgot about this project and started work on linked-markdown-and-mindmap.
+
+I did good work, and it needs to be merged back into this project.
+
+The main innovation is the MindMap class which can add notes to an existing Freeplane map.
+
+I also adopted the convention of prefixing test scripts with `test` which allows PyCharm to *discover* them; I will adopt the same convention here.
 

@@ -71,7 +71,7 @@ def map_diff():
                 print('unexpected file %s not in Book.txt' % fname)
 
     # TODO: Match headings, branches per chapter
-    # Assumes one chapter per top level branch: check chapter file name matches title
+    # Assumes one chapter per top level branch: check chapter file name matches text
     # check headings match branches
     #   find all headings
     #   find all branches and convert to headings

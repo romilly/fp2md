@@ -1,3 +1,4 @@
+import os
 import string
 from abc import ABC, abstractmethod
 from io import StringIO
@@ -10,7 +11,7 @@ class Chapter:
         self._contents = StringIO()
 
     def file_name(self):
-        name =  self.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','_')
+        name = self.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','-')
         return '%02d0-%s.md' % (self.number, name)
 
     def write(self, text: str):
@@ -30,10 +31,12 @@ class Filer(ABC):
 
 class FSFiler(Filer):
     def __init__(self, target_directory: str = None):
-        pass
+        self.target_directory = target_directory or 'manuscript'
 
     def file(self, file_name, chapter):
-        pass
+        path = os.path.join(self.target_directory, file_name)
+        with open(path, 'w') as md:
+            md.write(chapter)
 
 
 class MockFiler(Filer):

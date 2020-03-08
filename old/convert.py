@@ -311,8 +311,8 @@ class Converter:
             self.formatter.append_heading(heading)
         if node.get('LINK'):
             width = self.get_attribute(node, 'width')
-            title = self.get_attribute(node, 'title')
-            self.formatter.add_link(node.get('LINK'), width, title)  # TODO: add title (caption)
+            title = self.get_attribute(node, 'text')
+            self.formatter.add_link(node.get('LINK'), width, title)  # TODO: add text (caption)
         self.convert_html_in(node)
 
     def convert_node(self, node, parent: Heading = None):
