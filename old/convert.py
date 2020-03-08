@@ -268,7 +268,7 @@ class LeanpubFormatter(MapFormatter):
         current_image_path = link.link_text
         image_file_name = os.path.split(current_image_path)[1]
         target_image_path = os.path.join(self.target_dir, 'manuscript', 'images', image_file_name)
-        self.writer.write('\n![%s](%s)\n\n' % (link.title, target_image_path))
+        self.writer.append_text('\n![%s](%s)\n\n' % (link.title, target_image_path))
         if target_image_path != current_image_path:
             shutil.copy(current_image_path, target_image_path)
 
@@ -276,10 +276,10 @@ class LeanpubFormatter(MapFormatter):
         self.append_text('[](%s)' % link.link_text)
 
     def append_heading(self, header: Heading):
-        self.writer.write('\n\n%s\n\n' % (header.markdown()))
+        self.writer.append_text('\n\n%s\n\n' % (header.markdown()))
 
     def append_text(self, text):
-        self.writer.write(text)
+        self.writer.append_text(text)
 
     def chapter(self):
         self.writer.chapter()

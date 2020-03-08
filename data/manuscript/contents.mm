@@ -1,1 +1,0 @@
-/home/romilly/git/active/explorer-hat/manuscript/contents.mm

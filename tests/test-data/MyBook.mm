@@ -70,7 +70,6 @@
     </p>
   </body>
 </html>
-
 </richcontent>
 </node>
 <node TEXT="Chapter One" POSITION="right" ID="ID_1251245708" CREATED="1566666087849" MODIFIED="1566666165561">
@@ -88,7 +87,6 @@
     </p>
   </body>
 </html>
-
 </richcontent>
 <node TEXT="surprise" ID="ID_142531713" CREATED="1566744811076" MODIFIED="1566745061384" LINK="images/road_sign.png"/>
 </node>
@@ -106,8 +104,37 @@
     </p>
   </body>
 </html>
+</richcontent>
+<node TEXT="topic A" ID="ID_1535141989" CREATED="1583673826924" MODIFIED="1583673855635"><richcontent TYPE="NOTE">
+
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      This topic should be included
+    </p>
+  </body>
+</html>
 
 </richcontent>
+</node>
+<node TEXT="topic B" ID="ID_1367553901" CREATED="1583673856602" MODIFIED="1583673886175"><richcontent TYPE="NOTE">
+
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      This topic is much more interesting.
+    </p>
+  </body>
+</html>
+
+</richcontent>
+</node>
 </node>
 </node>
 </map>

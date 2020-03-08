@@ -14,23 +14,31 @@ and will create Book.txt, Sample.txt and a chapter for each top-level branch of 
 It also creates a script called copy-images.sh in the same directory
 as the mind map. Run that script to copy all required external images into the images directory.
 
+
 1. Use a mind map to organise content
-    1. Branches for Section, Chapter, Topic, Sub-topic
-        1. Sections include FrontMatter, Chapters, Appendices
+    1. Branches for Chapter, Topic, Sub-topic
+        1. Chapters include FrontMatter and Appendices
         1. Title, attribute for target wc.
-    1. Links to images (png, svg etc), code (.sh, .py), videos (.mp4)
-    1. Annotations
-        1. Normal content
-        1. Sample and Main book
-        1. Sample only
+    1. Topic or Sub-topic  branch may contain a link to images (png, svg etc), code (.sh, .py), videos (.mp4)
+        1. Its text, if any, will then be taken as a caption.
+        1. If it's a link to an image it may have width and height attributes.
+    1. A chapter may have annotations indicated by Icons:
+        1. First Chapter may have a Home Icon which marks it as frontmatter. 
+        1. Normal content (no icon)
+        1. Sample and Main book (tick icon)
+        1. Sample only (cross icon)
         1. Stars for quality
         1. ? for review
+
+1. Regenerate map from content
 1. Code to cross-check actual content against map
     1. Items on map but not in book
     1. Items in book but not on map
 1. Generate csv fom map to show % complete, quality index, w/c by sub-topic
 1. [agate](https://agate.readthedocs.io/en/1.6.1/) code to calc totals and averages, show plot summary
     
+
+## Issues
 
 
 
