@@ -137,5 +137,5 @@ ENV/
 
 .idea/
 
-!/data/temp/
-!/tests/test-data/generated/
+/data/temp/
+/tests/test-data/generated/
