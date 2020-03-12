@@ -2,16 +2,13 @@ import sys
 
 from chapterwriter import Filer, FSFiler
 from author import Author
-
-
-def read(name: str):
-    with open(name) as inp:
-        result = inp.read()
-    return result
+from helpers import read
+from visitor import RawMap
 
 
 def convert(path, filer: Filer):
-    Author(filer).visit(read(path))
+    map = RawMap(read(path), path)
+    Author(filer).visit(map)
 
 
 if __name__ == '__main__':

@@ -19,7 +19,6 @@ IMAGES = join(MANUSCRIPT, 'images')
 def prepare_test_directories():
     if os.path.exists(TEST_DIRECTORY):
         shutil.rmtree(TEST_DIRECTORY)
-    os.makedirs(IMAGES)
 
 
 def contents_of_manuscript(file_name):
@@ -54,11 +53,8 @@ class ConverterTest(TestCase):
         check_image('road_sign.png')
 
     def convert_test_map(self, test_map):
-        source = join(DATA_DIRECTORY, test_map)
-        target = join(TEST_DIRECTORY, test_map)
-        manuscript = join(TEST_DIRECTORY,'manuscript')
-        shutil.copy(source, target)
-        convert(target, FSFiler(manuscript))
+        source = join(DATA_DIRECTORY, 'source')
+        convert(os.path.join(source, test_map), FSFiler(TEST_DIRECTORY))
 
 
 if __name__ == '__main__':

@@ -87,5 +87,5 @@ More good work, and then a pause while I focused on Anastasia.
 
 Now keen to turn this into some business value!
 
-I need to fix image copying, and then relflect on priorities.
+I need to fix image copying, and then reflect on priorities.
 

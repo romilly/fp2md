@@ -3,21 +3,27 @@ import os
 from lxml.etree import Element, tostring
 from html2text import HTML2Text
 from chapterwriter import ChapterWriter, Filer, Chapter
-from visitor import MapVisitor
+from visitor import MapVisitor, RawMap
 
 
 class Author(MapVisitor):
     ICONS_AND_TAGS = {'gohome': '{frontmatter}',
                       'pencil': '{mainmatter}',
     }
+    MANUSCRIPT_DIR = 'manuscript'
+    IMAGE_DIR = os.path.join(MANUSCRIPT_DIR, 'images')
 
     def __init__(self, filer: Filer):
         MapVisitor.__init__(self)
         self.filer = filer
-        self.writer = ChapterWriter(self.filer)
+        self.writer = ChapterWriter(self.filer, self.MANUSCRIPT_DIR)
         self.html_converter = HTML2Text(out=self.writer.append_text)
         self.at_first_chapter = True
         self.has_front_matter = False
+
+    def visit(self, raw_map: RawMap):
+        self.filer.create_dirs(self.IMAGE_DIR)
+        MapVisitor.visit(self, raw_map)
 
     def convert_node_contents(self, node: Element, parent: Element, depth: int):
         text = node.get('TEXT')
@@ -33,7 +39,7 @@ class Author(MapVisitor):
             self.writer.start_chapter(chapter)
         else:
             self.writer.append_text(self.heading(text, depth))
-            link_text = self.get_link_text(node) or ''
+            link_text = self.handle_link(node) or ''
             self.writer.append_text(link_text)
         self.convert_html_in(node)
 
@@ -51,13 +57,15 @@ class Author(MapVisitor):
     def heading(text: str, depth: int):
         return '%s %s\n' % (((1+depth) * '#'), text)
 
-    @staticmethod
-    def get_link_text(node):
+    def handle_link(self, node):
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
-            return None
+            return None # TODO: handle web links
         _, extension = os.path.splitext(link_text)
-        if extension in ['.jpg','jpeg','png','gif','svg']:
+        if extension[1:] in ['jpg','jpeg','png','gif','svg']:
+            file_source = os.path.join(self.map_directory, link_text)
+            image_location = os.path.join(self.IMAGE_DIR,os.path.basename(link_text))
+            self.filer.copy_file(file_source, image_location)
             return'[%s](%s)' % (node.get('TEXT'), link_text)
         return None
 

@@ -15,7 +15,7 @@ from typing import List
 
 from author import Author
 from chapterwriter import MockFiler
-from convert import read
+from visitor import read
 
 MANUSCRIPT_PATH = 'manuscript'
 CONTENT_PATH = os.path.join(MANUSCRIPT_PATH, 'contents.mm')
@@ -93,7 +93,7 @@ def map_diff():
     filer = MockFiler()
     author = Author(filer)
     author.visit(read(CONTENT_PATH))
-    dir_diff('Mapped Chapters', MANUSCRIPT_PATH, filer.chapters().keys())
+    dir_diff('Mapped Chapters', MANUSCRIPT_PATH, filer.contents().keys())
     print('Missing images')
     print(missing_images)
 

@@ -1,9 +1,10 @@
 import unittest
 
-from hamcrest import assert_that, equal_to, contains_string, is_not
+from hamcrest import assert_that, equal_to, contains_string, has_key
 
 from author import Author
 from chapterwriter import MockFiler
+from visitor import RawMap
 
 
 class AuthorTestCase(unittest.TestCase):
@@ -17,7 +18,7 @@ class AuthorTestCase(unittest.TestCase):
 
     def test_files_chapters(self):
         # map = "<map><node><node TEXT='Introduction'><node TEXT='About the author'/></node></node></map>"
-        map = """
+        contents = """
             <map>
                 <node>
                     <node TEXT='Introduction'>
@@ -26,16 +27,18 @@ class AuthorTestCase(unittest.TestCase):
                     <node TEXT='Interesting stuff'/>
                 </node>
             </map>"""
+        map = RawMap(contents, '')
         self.author.visit(map)
-        self.assertEqual(2, len(self.filer.chapters()))
-        contents = self.filer.chapters()['010-Introduction.md']
+        self.assertEqual(2, len(self.author.writer.book_chapters))
+        contents = self.filer.contents()['manuscript/010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
-        contents = self.filer.chapters()['020-Interesting-stuff.md']
+        contents = self.filer.contents()['manuscript/020-Interesting-stuff.md']
         assert_that(contents, contains_string('# Interesting stuff'))
 
     def test_files_http_link(self):
-        map = """
+        self.filer.file('author.jpg', 'dummy jpeg file')
+        contents = """
             <map>
                 <node>
                     <node TEXT='Introduction'>
@@ -43,9 +46,11 @@ class AuthorTestCase(unittest.TestCase):
                     </node>
                 </node>
             </map>"""
+        map = RawMap(contents, '')
         self.author.visit(map)
-        contents = self.filer.chapters()['010-Introduction.md']
-        assert_that(contents, contains_string('[Romilly](author.jpg)'))
+        intro = self.filer.contents()['manuscript/010-Introduction.md']
+        assert_that(intro, contains_string('[Romilly](author.jpg)'))
+        assert_that(self.filer.contents(),has_key('manuscript/images/author.jpg'))
 
 
 if __name__ == '__main__':
