@@ -40,7 +40,7 @@ as the mind map. Run that script to copy all required external images into the i
 
 ## Issues
 
-
+Add script to list goals branch for all projects.
 
 
 ## How to build

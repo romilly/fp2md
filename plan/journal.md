@@ -80,3 +80,12 @@ The main innovation is the MindMap class which can add notes to an existing Free
 
 I also adopted the convention of prefixing test scripts with `test` which allows PyCharm to *discover* them; I will adopt the same convention here.
 
+
+## Thursday 12 March 2020
+
+More good work, and then a pause while I focused on Anastasia.
+
+Now keen to turn this into some business value!
+
+I need to fix image copying, and then relflect on priorities.
+
