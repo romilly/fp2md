@@ -6,23 +6,48 @@ from chapterwriter import ChapterWriter, Filer, Chapter
 from visitor import MapVisitor, RawMap
 
 
+class DirectoryConfig:
+    def __init__(self, manuscript='manuscript', resources='resources', images='images', code='code',):
+        self.manuscript = manuscript
+        self.resources = resources
+        self.images = images
+        self.code = code
+        self.images = os.path.join(self.resources, self.images)
+        self.code = os.path.join(self.resources, self.code)
+
+    def locate(self, directory, relative_to_manuscript = True, file_name = None):
+        paths = [] if relative_to_manuscript else [self.manuscript]
+        paths += [directory]
+        if file_name:
+            paths += [file_name]
+        return os.path.join(*paths)
+
+    def create_dirs(self, filer: Filer):
+        for directory in self.resources, self.images, self.code:
+            directory = self.locate(directory, relative_to_manuscript=False)
+            filer.create_dirs(directory)
+
+# TODO: move finding locations to ChapterWriter
+# add methods add_image, add,code
+# keep all knowledge of Markua in ChapterWriter
+# and all knowledge of mindmap in Author
+
 class Author(MapVisitor):
     ICONS_AND_TAGS = {'gohome': '{frontmatter}',
                       'pencil': '{mainmatter}',
     }
-    MANUSCRIPT_DIR = 'manuscript'
-    IMAGE_DIR = os.path.join(MANUSCRIPT_DIR, 'images')
 
-    def __init__(self, filer: Filer):
+    def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         MapVisitor.__init__(self)
         self.filer = filer
-        self.writer = ChapterWriter(self.filer, self.MANUSCRIPT_DIR)
+        self.directory_config = directory_config
+        self.writer = ChapterWriter(self.filer, self.directory_config.manuscript)
         self.html_converter = HTML2Text(out=self.writer.append_text)
         self.at_first_chapter = True
         self.has_front_matter = False
 
     def visit(self, raw_map: RawMap):
-        self.filer.create_dirs(self.IMAGE_DIR)
+        self.directory_config.create_dirs(self.filer)
         MapVisitor.visit(self, raw_map)
 
     def convert_node_contents(self, node: Element, parent: Element, depth: int):
@@ -64,9 +89,9 @@ class Author(MapVisitor):
         _, extension = os.path.splitext(link_text)
         if extension[1:] in ['jpg','jpeg','png','gif','svg']:
             file_source = os.path.join(self.map_directory, link_text)
-            image_location = os.path.join(self.IMAGE_DIR,os.path.basename(link_text))
+            image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False, file_name=os.path.basename(link_text))
             self.filer.copy_file(file_source, image_location)
-            return'[%s](%s)' % (node.get('TEXT'), link_text)
+            return'[%s](%s)' % (node.get('TEXT'), self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True, file_name=os.path.basename(link_text)))
         return None
 
     def icons_in(self, node):

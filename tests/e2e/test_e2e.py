@@ -13,7 +13,7 @@ DATA_DIRECTORY = 'test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
 MANUSCRIPT =  join(TEST_DIRECTORY, 'manuscript')
 # TODO: add resources dir
-IMAGES = join(MANUSCRIPT, 'images')
+IMAGES = join(MANUSCRIPT, 'resources', 'images')
 
 
 def prepare_test_directories():

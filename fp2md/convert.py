@@ -1,14 +1,16 @@
 import sys
 
 from chapterwriter import Filer, FSFiler
-from author import Author
+from author import Author, DirectoryConfig
 from helpers import read
 from visitor import RawMap
 
 
-def convert(path, filer: Filer):
+def convert(path, filer: Filer, directory_config=None):
+    directory_config = directory_config or DirectoryConfig()
     map = RawMap(read(path), path)
-    Author(filer).visit(map)
+    # TODO: move directory_config from constructor to visit
+    Author(filer, directory_config).visit(map)
 
 
 if __name__ == '__main__':

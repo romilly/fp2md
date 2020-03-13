@@ -2,7 +2,7 @@ import unittest
 
 from hamcrest import assert_that, equal_to, contains_string, has_key
 
-from author import Author
+from author import Author, DirectoryConfig
 from chapterwriter import MockFiler
 from visitor import RawMap
 
@@ -10,7 +10,7 @@ from visitor import RawMap
 class AuthorTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.filer = MockFiler()
-        self.author = Author(self.filer)
+        self.author = Author(self.filer, DirectoryConfig())
 
     def test_formats_heading(self):
         assert_that(self.author.heading('foo', 0), equal_to('# foo\n'))
@@ -49,8 +49,8 @@ class AuthorTestCase(unittest.TestCase):
         map = RawMap(contents, '')
         self.author.visit(map)
         intro = self.filer.contents()['manuscript/010-Introduction.md']
-        assert_that(intro, contains_string('[Romilly](author.jpg)'))
-        assert_that(self.filer.contents(),has_key('manuscript/images/author.jpg'))
+        assert_that(intro, contains_string('[Romilly](resources/images/author.jpg)'))
+        assert_that(self.filer.contents(),has_key('manuscript/resources/images/author.jpg'))
 
 
 if __name__ == '__main__':
