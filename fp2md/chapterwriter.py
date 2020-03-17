@@ -28,12 +28,15 @@ class Chapter:
 class ChapterWriter:
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         self.filer = filer
-        self.manuscript_dir = directory_config.manuscript
+        self.directory_config = directory_config
         self.current_chapter = None
         self.chapter_number = 0
         self.has_front_matter = False
         self.book_chapters = []
         self.sample_chapters = []
+
+    def manuscript_dir(self):
+        return self.directory_config.manuscript
 
     def append_text(self, text):
         self.current_chapter.append_text(text)
@@ -61,11 +64,11 @@ class ChapterWriter:
 
     def file_name_for(self, chapter: Chapter):
         name = chapter.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','-')
-        return os.path.join(self.manuscript_dir,'%02d0-%s.md' % (self.chapter_number, name))
+        return os.path.join(self.manuscript_dir(),'%02d0-%s.md' % (self.chapter_number, name))
 
     def list_chapters(self):
-        book_location = os.path.join(self.manuscript_dir, 'Book.txt')
+        book_location = os.path.join(self.manuscript_dir(), 'Book.txt')
         self.filer.file(book_location, '\n'.join(self.book_chapters))
-        sample_location = os.path.join(self.manuscript_dir, 'Sample.txt')
+        sample_location = os.path.join(self.manuscript_dir(), 'Sample.txt')
         self.filer.file(sample_location, '\n'.join(self.sample_chapters))
 
