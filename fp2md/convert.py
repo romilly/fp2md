@@ -2,7 +2,7 @@ import sys
 
 
 from author import Author, DirectoryConfig
-from directory_config import Filer, FSFiler
+from filing import Filer, FSFiler
 from helpers import read
 from visitor import RawMap
 

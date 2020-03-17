@@ -14,13 +14,12 @@ import re
 from typing import List
 
 from author import Author
-from directory_config import MockFiler
+from filing import MockFiler
 from visitor import read
 
 MANUSCRIPT_PATH = 'manuscript'
 CONTENT_PATH = os.path.join(MANUSCRIPT_PATH, 'contents.mm')
 RESOURCES_PATH = os.path.join(MANUSCRIPT_PATH, 'resources')
-# IMAGE_RE = re.compile('^!\[\]\((.*\.[png|jpg|jpeg|svg|bmp])\)')
 IMAGE_RE = re.compile(r'^!\[\]\((.*\.(jpg|jpeg|png|svg|bmp))\)')
 
 

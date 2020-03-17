@@ -3,7 +3,7 @@ import os
 from lxml.etree import Element, tostring
 from html2text import HTML2Text
 from chapterwriter import ChapterWriter, Filer, Chapter
-from directory_config import DirectoryConfig
+from filing import DirectoryConfig
 from visitor import MapVisitor, RawMap
 
 

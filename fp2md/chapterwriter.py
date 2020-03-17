@@ -2,7 +2,7 @@ import os
 import string
 from io import StringIO
 
-from directory_config import DirectoryConfig, Filer
+from filing import DirectoryConfig, Filer
 
 
 class Chapter:
