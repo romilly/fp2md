@@ -40,8 +40,7 @@ class Author(MapVisitor):
             self.writer.start_chapter(chapter)
         else:
             self.writer.append_text(self.heading(text, depth))
-            link_text = self.handle_link(node) or ''
-            self.writer.append_text(link_text)
+            self.handle_link(node)
         self.convert_html_in(node)
 
     def convert_html_in(self, node):
@@ -59,14 +58,11 @@ class Author(MapVisitor):
     def handle_link(self, node):
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
-            return None # TODO: handle web links
+            return # TODO: handle web links
         _, extension = os.path.splitext(link_text)
         if extension[1:] in ['jpg','jpeg','png','gif','svg']:
             self.writer.add_image(link_text, self.map_directory, node.get('TEXT'))
-            # file_source = os.path.join(self.map_directory, link_text)
-            # image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False, file_name=os.path.basename(link_text))
-            # self.filer.copy_file(file_source, image_location)
-        return None
+        return
 
     def icons_in(self, node):
         result = []
