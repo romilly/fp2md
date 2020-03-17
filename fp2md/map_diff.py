@@ -13,9 +13,9 @@ import os
 import re
 from typing import List
 
-from author import Author
-from filing import MockFiler
-from visitor import read
+from fp2md.author import Author
+from fp2md.filing import MockFiler
+from fp2md.visitor import read
 
 MANUSCRIPT_PATH = 'manuscript'
 CONTENT_PATH = os.path.join(MANUSCRIPT_PATH, 'contents.mm')

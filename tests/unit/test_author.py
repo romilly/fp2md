@@ -12,12 +12,7 @@ class AuthorTestCase(unittest.TestCase):
         self.filer = MockFiler()
         self.author = Author(self.filer, DirectoryConfig())
 
-    def test_formats_heading(self):
-        assert_that(self.author.heading('foo', 0), equal_to('# foo\n'))
-        assert_that(self.author.heading('bar', 1), equal_to('## bar\n'))
-
     def test_files_chapters(self):
-        # map = "<map><node><node TEXT='Introduction'><node TEXT='About the author'/></node></node></map>"
         contents = """
             <map>
                 <node>

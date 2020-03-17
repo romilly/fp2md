@@ -5,7 +5,7 @@ import unittest
 from hamcrest import assert_that, contains_string
 
 from filing import FSFiler
-from fp2md.convert import convert
+from convert import convert
 from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(

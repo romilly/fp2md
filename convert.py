@@ -1,10 +1,11 @@
+#!/usr/bin/env python3
 import sys
 
 
-from author import Author, DirectoryConfig
-from filing import Filer, FSFiler
-from helpers import read
-from visitor import RawMap
+from fp2md.author import Author
+from fp2md.filing import Filer, FSFiler, DirectoryConfig
+from fp2md.helpers import read
+from fp2md.visitor import RawMap
 
 
 def convert(path, filer: Filer, directory_config=None):

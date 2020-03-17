@@ -1,10 +1,9 @@
 import os
 
-from lxml.etree import Element, tostring
-from html2text import HTML2Text
-from chapterwriter import ChapterWriter, Filer, Chapter
-from filing import DirectoryConfig
-from visitor import MapVisitor, RawMap
+from lxml.etree import Element
+from fp2md.chapterwriter import ChapterWriter, Filer, Chapter
+from fp2md.filing import DirectoryConfig
+from fp2md.visitor import MapVisitor, RawMap
 
 
 
@@ -16,15 +15,9 @@ class Author(MapVisitor):
 
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         MapVisitor.__init__(self)
-        self.filer = filer
-        self.directory_config = directory_config
-        self.writer = ChapterWriter(self.filer, self.directory_config)
+        self.writer = ChapterWriter(filer, directory_config)
         self.at_first_chapter = True
         self.has_front_matter = False
-
-    def visit(self, raw_map: RawMap):
-        self.directory_config.create_dirs(self.filer)
-        MapVisitor.visit(self, raw_map)
 
     def convert_node_contents(self, node: Element, parent: Element, depth: int):
         text = node.get('TEXT')
@@ -39,7 +32,7 @@ class Author(MapVisitor):
             chapter = Chapter(text, is_in_sample, is_in_book, is_front_matter)
             self.writer.start_chapter(chapter)
         else:
-            self.writer.append_text(self.heading(text, depth))
+            self.writer.append_heading(text, depth)
             self.handle_link(node)
         self.convert_html_in(node)
 
@@ -51,11 +44,8 @@ class Author(MapVisitor):
         self.writer.finish_previous_chapter()
         self.writer.list_chapters()
 
-    @staticmethod
-    def heading(text: str, depth: int):
-        return '%s %s\n' % (((1+depth) * '#'), text)
-
     def handle_link(self, node):
+        # TODO: handle code
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
             return # TODO: handle web links

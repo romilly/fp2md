@@ -5,7 +5,7 @@ from xml.etree.ElementTree import tostring
 
 from html2text import HTML2Text
 
-from filing import DirectoryConfig, Filer
+from fp2md.filing import DirectoryConfig, Filer
 
 
 class Chapter:
@@ -38,12 +38,17 @@ class ChapterWriter:
         self.has_front_matter = False
         self.book_chapters = []
         self.sample_chapters = []
+        self.directory_config.create_dirs(self.filer)
 
     def manuscript_dir(self):
         return self.directory_config.manuscript
 
     def append_text(self, text):
         self.current_chapter.append_text(text)
+
+    @staticmethod
+    def heading(text: str, depth: int):
+        return '%s %s\n' % (((1+depth) * '#'), text)
 
     def start_chapter(self, chapter: Chapter):
         self.finish_previous_chapter()
@@ -88,4 +93,7 @@ class ChapterWriter:
         self.append_text('[%s](%s)' % (node_text,
                              self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True,
                                                           file_name=os.path.basename(link_text))))
+
+    def append_heading(self, text: str, depth: int):
+        self.append_text(self.heading(text, depth))
 

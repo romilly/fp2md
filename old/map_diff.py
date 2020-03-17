@@ -14,7 +14,7 @@
 import os
 import re
 
-from convert import BranchListingFormatter, Converter, Heading
+from convert import BranchListingFormatter, Converter
 
 MANUSCRIPT_PATH = 'manuscript'
 
