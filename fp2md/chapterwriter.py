@@ -1,6 +1,9 @@
 import os
 import string
 from io import StringIO
+from xml.etree.ElementTree import tostring
+
+from html2text import HTML2Text
 
 from filing import DirectoryConfig, Filer
 
@@ -29,6 +32,7 @@ class ChapterWriter:
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         self.filer = filer
         self.directory_config = directory_config
+        self.html_converter = HTML2Text(out=self.append_text)
         self.current_chapter = None
         self.chapter_number = 0
         self.has_front_matter = False
@@ -71,4 +75,9 @@ class ChapterWriter:
         self.filer.file(book_location, '\n'.join(self.book_chapters))
         sample_location = os.path.join(self.manuscript_dir(), 'Sample.txt')
         self.filer.file(sample_location, '\n'.join(self.sample_chapters))
+
+    def add_converted_html(self, html):
+        if html is not None and len(html):
+            html_text = tostring(html).decode('utf-8')
+            self.html_converter.handle(html_text)
 

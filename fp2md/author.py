@@ -19,7 +19,7 @@ class Author(MapVisitor):
         self.filer = filer
         self.directory_config = directory_config
         self.writer = ChapterWriter(self.filer, self.directory_config)
-        self.html_converter = HTML2Text(out=self.writer.append_text)
+        # self.html_converter = HTML2Text(out=self.writer.append_text)
         self.at_first_chapter = True
         self.has_front_matter = False
 
@@ -47,9 +47,7 @@ class Author(MapVisitor):
 
     def convert_html_in(self, node):
         html = node.find('richcontent')
-        if html is not None and len(html):
-            html_text = tostring(html).decode('utf-8')
-            self.html_converter.handle(html_text)
+        self.writer.add_converted_html(html)
 
     def finished(self):
         self.writer.finish_previous_chapter()
