@@ -90,7 +90,7 @@ class ChapterWriter:
         file_source = os.path.join(directory, link_text)
         image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False,                                           file_name=os.path.basename(link_text))
         self.filer.copy_file(file_source, image_location)
-        self.append_text('[%s](%s)' % (node_text,
+        self.append_text('\n\n![%s](%s)\n\n' % (node_text,
                              self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True,
                                                           file_name=os.path.basename(link_text))))
 
