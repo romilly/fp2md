@@ -108,3 +108,15 @@ I'll start by working through relevant todo items.
 ### Fridge
 
 1. Handle web links
+
+The code is working well enough that I made a wheel. 
+
+I had to install wheel into the project's virtualenv.
+
+I created the wheel using [this guide](https://packaging.python.org/tutorials/packaging-projects/#packaging-your-project).
+
+I installed the wheel using this command:
+ 
+ `pip3 install dist/fp2md_rareblog-0.0.1-py3-none-any.whl`
+ 
+ 
