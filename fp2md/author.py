@@ -19,7 +19,6 @@ class Author(MapVisitor):
         self.filer = filer
         self.directory_config = directory_config
         self.writer = ChapterWriter(self.filer, self.directory_config)
-        # self.html_converter = HTML2Text(out=self.writer.append_text)
         self.at_first_chapter = True
         self.has_front_matter = False
 
@@ -63,10 +62,10 @@ class Author(MapVisitor):
             return None # TODO: handle web links
         _, extension = os.path.splitext(link_text)
         if extension[1:] in ['jpg','jpeg','png','gif','svg']:
-            file_source = os.path.join(self.map_directory, link_text)
-            image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False, file_name=os.path.basename(link_text))
-            self.filer.copy_file(file_source, image_location)
-            return'[%s](%s)' % (node.get('TEXT'), self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True, file_name=os.path.basename(link_text)))
+            self.writer.add_image(link_text, self.map_directory, node.get('TEXT'))
+            # file_source = os.path.join(self.map_directory, link_text)
+            # image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False, file_name=os.path.basename(link_text))
+            # self.filer.copy_file(file_source, image_location)
         return None
 
     def icons_in(self, node):
