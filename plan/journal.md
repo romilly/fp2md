@@ -89,3 +89,24 @@ Now keen to turn this into some business value!
 
 I need to fix image copying, and then reflect on priorities.
 
+
+## Tuesday 17 March 2020
+
+I am going to use this to create build documentation for Anastasia.
+
+I'll start by working through relevant todo items.
+
+
+1. TODO: move directory_config from constructor to visit
+1. TODO: move finding locations to ChapterWriter
+    1. add methods add_image, add_code
+        1. create methods
+        1. comment out directory_config, filer in Author
+    1. keep all knowledge of Markua in ChapterWriter and all knowledge of mindmap in Author
+1. TODO: Add tests for image in right place, image text
+
+
+
+### Fridge
+
+1. Handle web links

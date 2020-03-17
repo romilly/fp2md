@@ -28,9 +28,10 @@ class DirectoryConfig:
             filer.create_dirs(directory)
 
 # TODO: move finding locations to ChapterWriter
-# add methods add_image, add,code
+# add methods add_image, add_code
 # keep all knowledge of Markua in ChapterWriter
 # and all knowledge of mindmap in Author
+
 
 class Author(MapVisitor):
     ICONS_AND_TAGS = {'gohome': '{frontmatter}',

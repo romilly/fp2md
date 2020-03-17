@@ -12,7 +12,6 @@ from os.path import join, exists, isfile
 DATA_DIRECTORY = 'test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
 MANUSCRIPT =  join(TEST_DIRECTORY, 'manuscript')
-# TODO: add resources dir
 IMAGES = join(MANUSCRIPT, 'resources', 'images')
 
 
@@ -25,8 +24,6 @@ def contents_of_manuscript(file_name):
     path = join(MANUSCRIPT, file_name)
     with open(path) as file_to_read:
         return file_to_read.read()
-
-# TODO: Add tests for image in right place, image text
 
 
 def check_file_contains(chapter, *texts):
