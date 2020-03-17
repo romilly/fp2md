@@ -59,6 +59,7 @@ class ChapterWriter:
             self.has_front_matter = True
         if self.chapter_number == 2 and self.has_front_matter:
             chapter.append_text('\n\n{mainmatter}\n\n')
+        chapter.append_text('\n\n\newpage\n\n')
         chapter.append_text('# %s\n\n' % chapter.title)
 
     def finish_previous_chapter(self):
