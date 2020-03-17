@@ -1,6 +1,7 @@
 import os
 import shutil
 from abc import ABC, abstractmethod
+from os.path import normpath
 
 
 class Filer(ABC):
@@ -21,7 +22,11 @@ class FSFiler(Filer):
         self.target_directory = target_directory
 
     def copy_file(self, source_path, target_file_name):
-        shutil.copyfile(source_path, self.target_file(target_file_name))
+        target_path = normpath(self.target_file(target_file_name))
+        source_path = normpath(source_path)
+        if source_path == target_path:
+            return
+        shutil.copyfile(source_path, target_path)
 
     def create_dirs(self, local_path):
         os.makedirs(os.path.join(self.target_directory, local_path), exist_ok=True)

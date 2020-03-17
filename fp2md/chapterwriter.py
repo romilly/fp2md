@@ -89,7 +89,6 @@ class ChapterWriter:
     def add_image(self, link_text: str, directory: str, node_text: str):
         file_source = os.path.join(directory, link_text)
         image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False,                                           file_name=os.path.basename(link_text))
-        # TOTO: If file is already in the right place, dont copy it!
         self.filer.copy_file(file_source, image_location)
         self.append_text('[%s](%s)' % (node_text,
                              self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True,

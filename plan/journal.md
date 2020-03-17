@@ -119,4 +119,10 @@ I installed the wheel using this command:
  
  `pip3 install dist/fp2md_rareblog-0.0.1-py3-none-any.whl`
  
+ ## Using pandoc
+ 
+ I'm going to experiment with using pandoc to *bookify* the converted map.
+ 
+ 
+ 
  
