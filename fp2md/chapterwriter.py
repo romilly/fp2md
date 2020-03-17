@@ -1,8 +1,8 @@
 import os
-import shutil
 import string
-from abc import ABC, abstractmethod
 from io import StringIO
+
+from directory_config import DirectoryConfig, Filer
 
 
 class Chapter:
@@ -25,58 +25,10 @@ class Chapter:
         pass
 
 
-class Filer(ABC):
-    @abstractmethod
-    def file(self, file_name: str, text: str):
-        pass
-
-    @abstractmethod
-    def copy_file(self, source_path, target_file_name):
-        pass
-
-    def create_dirs(self, local_path):
-        pass
-
-
-class FSFiler(Filer):
-    def __init__(self, target_directory: str = None):
-        self.target_directory = target_directory
-
-    def copy_file(self, source_path, target_file_name):
-        shutil.copyfile(source_path, self.target_file(target_file_name))
-
-    def create_dirs(self, local_path):
-        os.makedirs(os.path.join(self.target_directory, local_path), exist_ok=True)
-
-    def file(self, file_name: str, text: str):
-        path = self.target_file(file_name)
-        with open(path, 'w') as md:
-            md.write(text)
-
-    def target_file(self, file_name):
-        path = os.path.join(self.target_directory, file_name)
-        return path
-
-
-class MockFiler(Filer):
-
-    def __init__(self):
-        self._contents = {}
-
-    def file(self, file_name, contents: str):
-        self._contents[file_name] = contents
-
-    def contents(self):
-        return self._contents
-
-    def copy_file(self, source_path, target_file_name):
-        self._contents[target_file_name] = self._contents[source_path]
-
-
 class ChapterWriter:
-    def __init__(self, filer: Filer, manuscript_dir: str):
+    def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         self.filer = filer
-        self.manuscript_dir = manuscript_dir
+        self.manuscript_dir = directory_config.manuscript
         self.current_chapter = None
         self.chapter_number = 0
         self.has_front_matter = False

@@ -4,7 +4,7 @@ from unittest import TestCase
 import unittest
 from hamcrest import assert_that, contains_string
 
-from chapterwriter import FSFiler
+from directory_config import FSFiler
 from fp2md.convert import convert
 from os.path import join, exists, isfile
 

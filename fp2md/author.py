@@ -3,34 +3,10 @@ import os
 from lxml.etree import Element, tostring
 from html2text import HTML2Text
 from chapterwriter import ChapterWriter, Filer, Chapter
+from directory_config import DirectoryConfig
 from visitor import MapVisitor, RawMap
 
 
-class DirectoryConfig:
-    def __init__(self, manuscript='manuscript', resources='resources', images='images', code='code',):
-        self.manuscript = manuscript
-        self.resources = resources
-        self.images = images
-        self.code = code
-        self.images = os.path.join(self.resources, self.images)
-        self.code = os.path.join(self.resources, self.code)
-
-    def locate(self, directory, relative_to_manuscript = True, file_name = None):
-        paths = [] if relative_to_manuscript else [self.manuscript]
-        paths += [directory]
-        if file_name:
-            paths += [file_name]
-        return os.path.join(*paths)
-
-    def create_dirs(self, filer: Filer):
-        for directory in self.resources, self.images, self.code:
-            directory = self.locate(directory, relative_to_manuscript=False)
-            filer.create_dirs(directory)
-
-# TODO: move finding locations to ChapterWriter
-# add methods add_image, add_code
-# keep all knowledge of Markua in ChapterWriter
-# and all knowledge of mindmap in Author
 
 
 class Author(MapVisitor):
@@ -42,7 +18,7 @@ class Author(MapVisitor):
         MapVisitor.__init__(self)
         self.filer = filer
         self.directory_config = directory_config
-        self.writer = ChapterWriter(self.filer, self.directory_config.manuscript)
+        self.writer = ChapterWriter(self.filer, self.directory_config)
         self.html_converter = HTML2Text(out=self.writer.append_text)
         self.at_first_chapter = True
         self.has_front_matter = False

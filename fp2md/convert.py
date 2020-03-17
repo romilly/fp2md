@@ -1,7 +1,8 @@
 import sys
 
-from chapterwriter import Filer, FSFiler
+
 from author import Author, DirectoryConfig
+from directory_config import Filer, FSFiler
 from helpers import read
 from visitor import RawMap
 

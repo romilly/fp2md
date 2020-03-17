@@ -14,7 +14,7 @@ import re
 from typing import List
 
 from author import Author
-from chapterwriter import MockFiler
+from directory_config import MockFiler
 from visitor import read
 
 MANUSCRIPT_PATH = 'manuscript'

@@ -97,7 +97,6 @@ I am going to use this to create build documentation for Anastasia.
 I'll start by working through relevant todo items.
 
 
-1. TODO: move directory_config from constructor to visit
 1. TODO: move finding locations to ChapterWriter
     1. add methods add_image, add_code
         1. create methods

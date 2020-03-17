@@ -2,8 +2,8 @@ import unittest
 
 from hamcrest import assert_that, equal_to, contains_string, has_key
 
-from author import Author, DirectoryConfig
-from chapterwriter import MockFiler
+from author import Author
+from directory_config import MockFiler, DirectoryConfig
 from visitor import RawMap
 
 
