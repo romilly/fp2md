@@ -101,7 +101,15 @@ class ChapterWriter:
             self.append_text(self.heading(text, depth))
 
     def add_markdown(self, link_text: str, directory: str):
+        self.append_text(self.read_map_link(directory, link_text))
+
+    def read_map_link(self, directory, link_text):
         file_source = os.path.join(directory, link_text)
         text = read(file_source)
-        self.append_text(text)
+        return text
+
+    def append_code(self,link_text: str,  directory: str, language: str):
+        self.append_text('\n\n```%s\n' % language)
+        self.append_text(self.read_map_link(directory, link_text))
+        self.append_text('```\n')
 

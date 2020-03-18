@@ -34,6 +34,16 @@ class MapVisitor(ABC):
         for child in node.findall('node'):
             self.visit_node(child, node, depth+1)
 
+    def icons_in(self, node):
+        result = []
+        icons = node.findall('icon')
+        if len(icons):
+            for icon in icons:
+                id = icon.get('BUILTIN')
+                if id:
+                    result.append(id)
+        return result
+
     @abstractmethod
     def convert_node_contents(self, node: Element, parent: Element, depth: int):
         pass

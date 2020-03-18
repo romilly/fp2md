@@ -5,10 +5,15 @@ from fp2md.chapterwriter import ChapterWriter, Filer, Chapter
 from fp2md.filing import DirectoryConfig
 from fp2md.visitor import MapVisitor, RawMap
 
-# TODO: handle linked markdown
+
 class Author(MapVisitor):
     ICONS_AND_TAGS = {'gohome': '{frontmatter}',
                       'pencil': '{mainmatter}',
+    }
+    LANGUAGES = {
+        'sh': 'bash',
+        'c' : 'c',
+        'py': 'python',
     }
 
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
@@ -44,26 +49,19 @@ class Author(MapVisitor):
 
     def handle_link(self, node):
         # TODO: handle code
-        # TODO: handle markdown
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
             return # TODO: handle web links
         _, extension = os.path.splitext(link_text)
-        if extension[1:] in ['jpg','jpeg','png','gif','svg']:
+        extension = extension[1:]
+        if extension in ['jpg','jpeg','png','gif','svg']:
             self.writer.add_image(link_text, self.map_directory, node.get('TEXT'))
             return
-        if extension == '.md':
+        if extension in self.LANGUAGES:
+            language = self.LANGUAGES[extension]
+            self.writer.append_code(link_text, self.map_directory, language)
+        if extension == 'md':
             self.writer.add_markdown(link_text, self.map_directory)
         return
-
-    def icons_in(self, node):
-        result = []
-        icons = node.findall('icon')
-        if len(icons):
-            for icon in icons:
-                id = icon.get('BUILTIN')
-                if id:
-                    result.append(id)
-        return result
 
 
