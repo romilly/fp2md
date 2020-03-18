@@ -48,7 +48,7 @@ class ChapterWriter:
 
     @staticmethod
     def heading(text: str, depth: int):
-        return '%s %s\n' % (((1+depth) * '#'), text)
+        return '\n\n%s %s\n\n' % (((1+depth) * '#'), text)
 
     def start_chapter(self, chapter: Chapter):
         self.finish_previous_chapter()
@@ -59,10 +59,10 @@ class ChapterWriter:
             self.has_front_matter = True
         if self.chapter_number == 2 and self.has_front_matter:
             chapter.append_text('\n\n{mainmatter}\n\n')
-        chapter.append_text('\n\n\newpage\n\n')
+        chapter.append_text('\n\n\\newpage\n\n')
         chapter.append_text('# %s\n\n' % chapter.title)
 
-    def finish_previous_chapter(self):
+    def finish_previous_chapter(self) -> None:
         if self.current_chapter is None:
             return
         name = self.file_name_for(self.current_chapter)

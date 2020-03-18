@@ -121,8 +121,16 @@ I installed the wheel using this command:
  
  ## Using pandoc
  
- I'm going to experiment with using pandoc to *bookify* the converted map.
+I'm going to experiment with using pandoc to *bookify* the converted map.
  
- 
- 
- 
+
+## Wednesday 18 March 2020
+
+Lots working.
+
+Next: add links for
+
+1. markdown
+1. code
+1. video
+

@@ -5,9 +5,7 @@ from fp2md.chapterwriter import ChapterWriter, Filer, Chapter
 from fp2md.filing import DirectoryConfig
 from fp2md.visitor import MapVisitor, RawMap
 
-
-
-
+# TODO: handle linked markdown
 class Author(MapVisitor):
     ICONS_AND_TAGS = {'gohome': '{frontmatter}',
                       'pencil': '{mainmatter}',
