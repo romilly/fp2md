@@ -6,7 +6,7 @@ from xml.etree.ElementTree import tostring
 from html2text import HTML2Text
 
 from fp2md.filing import DirectoryConfig, Filer
-from helpers import read
+from fp2md.helpers import read
 
 
 class Chapter:
