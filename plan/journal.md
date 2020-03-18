@@ -131,6 +131,8 @@ Lots working.
 Next: add links for
 
 1. markdown
+    1. If link is not a new chapter, just append contents and copy images if necessary
+    1. If link is a new chapter, I think the same approach is OK. Write a test!
 1. code
 1. video
 
