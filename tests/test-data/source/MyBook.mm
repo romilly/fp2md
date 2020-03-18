@@ -89,6 +89,7 @@
 </html>
 </richcontent>
 <node TEXT="surprise" ID="ID_142531713" CREATED="1566744811076" MODIFIED="1566745061384" LINK="images/road_sign.png"/>
+<node TEXT="" ID="ID_354529635" CREATED="1584525637908" MODIFIED="1584525671857" LINK="../../../authoring.md"/>
 </node>
 <node TEXT="Chapter Two" POSITION="right" ID="ID_1984726842" CREATED="1566666094999" MODIFIED="1566666178479">
 <edge COLOR="#808080"/>
@@ -117,7 +118,6 @@
     </p>
   </body>
 </html>
-
 </richcontent>
 </node>
 <node TEXT="topic B" ID="ID_1367553901" CREATED="1583673856602" MODIFIED="1583673886175"><richcontent TYPE="NOTE">
@@ -132,7 +132,6 @@
     </p>
   </body>
 </html>
-
 </richcontent>
 </node>
 </node>

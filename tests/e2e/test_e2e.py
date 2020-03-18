@@ -47,7 +47,8 @@ class ConverterTest(TestCase):
         check_file_contains('010-Introduction.md',
                             '{frontmatter}\n\n\n\n\\newpage\n\n\n\n# Introduction\n\n', 'This is a test book')
         check_file_contains('020-Chapter-One.md',
-                            '\n\n{mainmatter}\n\n\n\n\\newpage\n\n\n\n# Chapter One\n\n\n\nText for chapter one \n\n')
+                            '\n\n{mainmatter}\n\n\n\n\\newpage\n\n\n\n# Chapter One\n\n\n\nText for chapter one \n\n',
+                            '# Author Guid')
         check_file_contains('Book.txt', '010-Introduction.md', '020-Chapter-One.md','030-Chapter-Two.md')
         check_image('road_sign.png')
 

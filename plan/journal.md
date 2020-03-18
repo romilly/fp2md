@@ -128,11 +128,14 @@ I'm going to experiment with using pandoc to *bookify* the converted map.
 
 Lots working.
 
-Next: add links for
+Next:
 
-1. markdown
-    1. If link is not a new chapter, just append contents and copy images if necessary
-    1. If link is a new chapter, I think the same approach is OK. Write a test!
-1. code
-1. video
+1. Add links for
+    1. markdown
+        1. append contents
+            1.copy images if necessary
+    1. code
+        1. How can I colorize?
+    1. video
+1. Add newpage icon
 

@@ -6,6 +6,7 @@ from xml.etree.ElementTree import tostring
 from html2text import HTML2Text
 
 from fp2md.filing import DirectoryConfig, Filer
+from helpers import read
 
 
 class Chapter:
@@ -96,5 +97,11 @@ class ChapterWriter:
                                                           file_name=os.path.basename(link_text))))
 
     def append_heading(self, text: str, depth: int):
-        self.append_text(self.heading(text, depth))
+        if len(text) > 0:
+            self.append_text(self.heading(text, depth))
+
+    def add_markdown(self, link_text: str, directory: str):
+        file_source = os.path.join(directory, link_text)
+        text = read(file_source)
+        self.append_text(text)
 

@@ -44,12 +44,16 @@ class Author(MapVisitor):
 
     def handle_link(self, node):
         # TODO: handle code
+        # TODO: handle markdown
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
             return # TODO: handle web links
         _, extension = os.path.splitext(link_text)
         if extension[1:] in ['jpg','jpeg','png','gif','svg']:
             self.writer.add_image(link_text, self.map_directory, node.get('TEXT'))
+            return
+        if extension == '.md':
+            self.writer.add_markdown(link_text, self.map_directory)
         return
 
     def icons_in(self, node):
