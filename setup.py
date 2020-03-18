@@ -5,13 +5,13 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="fp2md-rareblog", # Replace with your own username
-    version="0.0.8",
+    version="0.0.9",
     author="Romilly Cocking",
     author_email="romilly.cocking@gmail.com",
     description="Convert Freplane mindmapo files to Markdown",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    #url="https://github.com/pypa/sampleproject",
+    url="https://github.com/romilly/fp2md",
     packages=setuptools.find_packages(),
     classifiers=[
         "Programming Language :: Python :: 3",
