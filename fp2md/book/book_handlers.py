@@ -20,15 +20,21 @@ class BookHandler(NodeHandler, ABC):
 
 
 class RootHandler(BookHandler):
+    def finish_converting(self, node: Node):
+        self.writer.list_chapters()
+
     def can_handle(self, node: Node):
         return node.depth == 0
 
-    def process(self, node: Node):
+    def start_converting(self, node: Node):
         pass
 
 
 class ChapterHandler(BookHandler):
-    def process(self, node: Node):
+    def finish_converting(self, node: Node):
+        self.writer.finish_chapter()
+
+    def start_converting(self, node: Node):
         icons = node.icons()
         is_in_sample = 'tick' in icons
         is_in_book = 'cross' not in icons
@@ -45,12 +51,15 @@ class ChapterHandler(BookHandler):
 
 
 class TopicHandler(BookHandler):
+    def finish_converting(self, node: Node):
+        pass
+
     LANGUAGES = {
         'sh': 'bash',
         'c': 'c',
         'py': 'python',
     }
-    def process(self, node: Node):
+    def start_converting(self, node: Node):
         self.writer.append_heading(node.get('TEXT'), node.depth)
         self.handle_link(node)
         self.convert_html_in(node)

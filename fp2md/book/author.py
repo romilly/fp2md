@@ -21,12 +21,18 @@ class Author(MapVisitor):
     def start_converting(self, node: Node):
         for handler in self.handlers:
             if handler.can_handle(node):
-                handler.process(node)
+                handler.start_converting(node)
+                return
+        raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth))
+
+    def finish_converting(self, node):
+        for handler in self.handlers:
+            if handler.can_handle(node):
+                handler.finish_converting(node)
                 return
         raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth))
 
     def finished(self):
-        self.writer.finish_previous_chapter()
-        self.writer.list_chapters()
+        pass
 
 

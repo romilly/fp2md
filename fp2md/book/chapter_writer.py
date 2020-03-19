@@ -52,7 +52,6 @@ class ChapterWriter:
         return '\n\n%s %s\n\n' % (((1+depth) * '#'), text)
 
     def start_chapter(self, chapter: Chapter):
-        self.finish_previous_chapter()
         self.chapter_number += 1
         self.current_chapter = chapter
         if self.chapter_number == 1 and chapter.is_frontmatter:
@@ -62,16 +61,6 @@ class ChapterWriter:
             chapter.append_text('\n\n{mainmatter}\n\n')
         chapter.append_text('\n\n\\newpage\n\n')
         self.append_heading(chapter.title, 0)
-
-    def finish_previous_chapter(self) -> None:
-        if self.current_chapter is None:
-            return
-        name = self.file_name_for(self.current_chapter)
-        if self.current_chapter.is_in_sample:
-            self.sample_chapters.append(name)
-        if self.current_chapter.is_in_book:
-            self.book_chapters.append(name)
-        self.filer.file(name, self.current_chapter.contents())
 
     def file_name_for(self, chapter: Chapter):
         name = chapter.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','-')
@@ -112,4 +101,12 @@ class ChapterWriter:
         self.append_text('\n\n```%s\n' % language)
         self.append_text(self.read_map_link(directory, link_text))
         self.append_text('```\n')
+
+    def finish_chapter(self):
+        name = self.file_name_for(self.current_chapter)
+        if self.current_chapter.is_in_sample:
+            self.sample_chapters.append(name)
+        if self.current_chapter.is_in_book:
+            self.book_chapters.append(name)
+        self.filer.file(name, self.current_chapter.contents())
 

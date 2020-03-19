@@ -25,13 +25,16 @@ class Node:
         return result
 
 
-
 class NodeHandler(ABC):
     @abstractmethod
     def can_handle(self, node:Node):
         pass
 
     @abstractmethod
-    def process(self, node: Node):
+    def start_converting(self, node: Node):
+        pass
+
+    @abstractmethod
+    def finish_converting(self, node: Node):
         pass
 
