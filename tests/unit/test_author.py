@@ -2,9 +2,9 @@ import unittest
 
 from hamcrest import assert_that, contains_string, has_key
 
-from book.author import Author
-from filing import MockFiler, DirectoryConfig
-from visitor import RawMap
+from fp2md.book.author import Author
+from fp2md.filing import MockFiler, DirectoryConfig
+from fp2md.visitor import RawMap
 
 
 class AuthorTestCase(unittest.TestCase):

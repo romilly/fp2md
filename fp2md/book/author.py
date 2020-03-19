@@ -1,8 +1,8 @@
-from book.book_handlers import BookHandler, RootHandler, ChapterHandler, TopicHandler
-from book.chapter_writer import ChapterWriter, Filer
+from fp2md.book.book_handlers import BookHandler, RootHandler, ChapterHandler, TopicHandler
+from fp2md.book.chapter_writer import ChapterWriter, Filer
 from fp2md.filing import DirectoryConfig
 from fp2md.visitor import MapVisitor
-from node_handlers import Node
+from fp2md.node_handlers import Node
 
 
 class Author(MapVisitor):

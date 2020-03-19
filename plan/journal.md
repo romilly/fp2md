@@ -126,5 +126,9 @@ Lots working.
 
 I'm going to switch (back) to using *Chain of Responsibility* to handle nodes + depth.
 
+Lots of simplification.
+
+I am happy with the codebase; I think it will be easy to add course generators.
+
 
 

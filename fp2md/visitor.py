@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from lxml import etree
 
 from fp2md.helpers import read
-from node_handlers import Node
+from fp2md.node_handlers import Node
 
 
 class RawMap:

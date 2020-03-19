@@ -2,7 +2,7 @@ import unittest
 
 from hamcrest import assert_that, equal_to
 
-from map_diff import image_match
+from fp2md.map_diff import image_match
 
 
 class ImageTestCase(unittest.TestCase):

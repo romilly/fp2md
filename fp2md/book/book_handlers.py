@@ -1,8 +1,8 @@
 import os
 from abc import ABC
 
-from book.chapter_writer import ChapterWriter, Chapter
-from node_handlers import NodeHandler, Node
+from fp2md.book.chapter_writer import ChapterWriter, Chapter
+from fp2md.node_handlers import NodeHandler, Node
 
 
 class BookHandler(NodeHandler, ABC):

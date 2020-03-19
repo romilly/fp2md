@@ -2,7 +2,7 @@ import unittest
 
 from hamcrest import assert_that, equal_to
 
-from wc import wc
+from fp2md.wc import wc
 
 
 class WcCase(unittest.TestCase):
