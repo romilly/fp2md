@@ -10,13 +10,12 @@ class Author(MapVisitor):
                       'pencil': '{mainmatter}',
     }
 
-    # TODO: do finishing stuff; get rid of writer IV; list chaptrers in finish code for RootHandler
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         MapVisitor.__init__(self)
-        self.writer = ChapterWriter(filer, directory_config)
+        writer = ChapterWriter(filer, directory_config)
         self.at_first_chapter = True
         self.has_front_matter = False
-        self.handlers = BookHandler.build(self.writer, RootHandler, ChapterHandler, TopicHandler)
+        self.handlers = BookHandler.build(writer, RootHandler, ChapterHandler, TopicHandler)
 
     def start_converting(self, node: Node):
         for handler in self.handlers:

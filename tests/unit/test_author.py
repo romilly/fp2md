@@ -24,7 +24,7 @@ class AuthorTestCase(unittest.TestCase):
             </map>"""
         map = RawMap(contents, '')
         self.author.visit(map)
-        self.assertEqual(2, len(self.author.writer.book_chapters))
+        self.assertEqual(4, len(self.filer.contents()))
         contents = self.filer.contents()['manuscript/010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
