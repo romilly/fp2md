@@ -1,13 +1,22 @@
+import os
 from abc import ABC
 
-from book.chapter_writer import ChapterWriter
+from book.chapter_writer import ChapterWriter, Chapter
 from node_handlers import NodeHandler, Node
 
 
 class BookHandler(NodeHandler, ABC):
     def __init__(self, writer: ChapterWriter):
-        NodeHandler.__init__(self)
         self.writer = writer
+
+    @classmethod
+    def build(cls, writer: ChapterWriter, *handler_classes):
+        handlers = [handler_class(writer) for handler_class in handler_classes]
+        return handlers
+
+    def convert_html_in(self, node: Node):
+        html = node.map_node.find('richcontent')
+        self.writer.add_converted_html(html)
 
 
 class RootHandler(BookHandler):
@@ -16,4 +25,53 @@ class RootHandler(BookHandler):
 
     def process(self, node: Node):
         pass
+
+
+class ChapterHandler(BookHandler):
+    def process(self, node: Node):
+        icons = node.icons()
+        is_in_sample = 'tick' in icons
+        is_in_book = 'cross' not in icons
+        if 'gohome' in icons:
+            is_front_matter = True
+        else:
+            is_front_matter = False
+        chapter = Chapter(node.get('TEXT'), is_in_sample, is_in_book, is_front_matter)
+        self.writer.start_chapter(chapter)
+        self.convert_html_in(node)
+
+    def can_handle(self, node: Node):
+        return node.depth == 1
+
+
+class TopicHandler(BookHandler):
+    LANGUAGES = {
+        'sh': 'bash',
+        'c': 'c',
+        'py': 'python',
+    }
+    def process(self, node: Node):
+        self.writer.append_heading(node.get('TEXT'), node.depth)
+        self.handle_link(node)
+        self.convert_html_in(node)
+
+    def can_handle(self, node: Node):
+        return node.depth > 1
+
+    def handle_link(self, node):
+        link_text = node.get('LINK')
+        if link_text is None or link_text.startswith('http'):
+            return # TODO: handle web links
+        _, extension = os.path.splitext(link_text)
+        extension = extension[1:]
+        if extension in ['jpg','jpeg','png','gif','svg']:
+            self.writer.add_image(link_text, node.map_directory, node.get('TEXT'))
+            return
+        if extension in self.LANGUAGES:
+            language = self.LANGUAGES[extension]
+            self.writer.append_code(link_text, node.map_directory, language)
+        if extension == 'md':
+            self.writer.add_markdown(link_text, node.map_directory)
+        return
+
 
