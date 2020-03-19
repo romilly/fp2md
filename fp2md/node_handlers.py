@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from xml.etree.ElementTree import Element
 
 
+
 class Node:
     def __init__(self, map_node: Element, depth: int = 0):
         self.map_node = map_node
@@ -21,21 +22,21 @@ class NodeHandler(ABC):
     def next_handler(self, handler: 'NodeHandler'):
         self._next_handler = handler
 
-    def handle(self, node: Element, depth: int):
-        if self.can_handle(node, depth):
-            self.process(node, depth)
+    def handle(self, node: Node):
+        if self.can_handle(node):
+            self.process(node)
         else:
-            self.pass_the_buck(node, depth)
+            self.pass_the_buck(node)
 
     @abstractmethod
-    def can_handle(self, node: Element, depth: int):
+    def can_handle(self, node:Node):
         pass
 
     @abstractmethod
-    def process(self, node: Element, depth: int):
+    def process(self, node: Node):
         pass
 
-    def pass_the_buck(self, node: Element, depth: int):
+    def pass_the_buck(self, node: Node):
         if self._next_handler is None:
             raise ValueError('cannot handle node %s' % node)
         self._next_handler.handle(node)

@@ -51,7 +51,6 @@ class Author(MapVisitor):
         self.writer.list_chapters()
 
     def handle_link(self, node):
-        # TODO: handle code
         link_text = node.get('LINK')
         if link_text is None or link_text.startswith('http'):
             return # TODO: handle web links
