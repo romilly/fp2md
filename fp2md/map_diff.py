@@ -13,7 +13,7 @@ import os
 import re
 from typing import List
 
-from fp2md.author import Author
+from book.author import Author
 from fp2md.filing import MockFiler
 from fp2md.visitor import read
 

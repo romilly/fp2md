@@ -5,6 +5,7 @@ from lxml import etree
 from lxml.etree import Element
 
 from fp2md.helpers import read
+from node_handlers import Node
 
 
 class RawMap:
@@ -24,19 +25,18 @@ class MapVisitor(ABC):
     def visit(self, raw_map: RawMap):
         self.map_directory = os.path.split(raw_map.map_location)[0]
         fm = etree.XML(raw_map.map_contents)
-        root = fm.find('node')
-        for node in root.findall('node'):
-            self.visit_node(node)
+        root = Node(fm.find('node'))
+        self.visit_node(root)
         self.finished()
 
-    def visit_node(self, node: Element, parent: Element = None, depth: int = 0):
-        self.convert_node_contents(node, parent, depth)
-        for child in node.findall('node'):
-            self.visit_node(child, node, depth+1)
+    def visit_node(self, node: Node):
+        self.convert_node_contents(node)
+        for child in node.children():
+            self.visit_node(child)
 
     def icons_in(self, node):
         result = []
-        icons = node.findall('icon')
+        icons = node.map_node.findall('icon')
         if len(icons):
             for icon in icons:
                 id = icon.get('BUILTIN')
@@ -45,7 +45,7 @@ class MapVisitor(ABC):
         return result
 
     @abstractmethod
-    def convert_node_contents(self, node: Element, parent: Element, depth: int):
+    def convert_node_contents(self, node: Node):
         pass
 
     @abstractmethod

@@ -1,9 +1,10 @@
 import os
 
 from lxml.etree import Element
-from fp2md.chapterwriter import ChapterWriter, Filer, Chapter
+from book.chapter_writer import ChapterWriter, Filer, Chapter
 from fp2md.filing import DirectoryConfig
-from fp2md.visitor import MapVisitor, RawMap
+from fp2md.visitor import MapVisitor
+from node_handlers import Node
 
 
 class Author(MapVisitor):
@@ -22,9 +23,11 @@ class Author(MapVisitor):
         self.at_first_chapter = True
         self.has_front_matter = False
 
-    def convert_node_contents(self, node: Element, parent: Element, depth: int):
+    def convert_node_contents(self, node: Node):
+        if node.depth == 0: # it's the root
+            return
         text = node.get('TEXT')
-        if depth == 0: # it's a new chapter
+        if node.depth == 1: # it's a new chapter
             icons = self.icons_in(node)
             is_in_sample = 'tick' in icons
             is_in_book = 'cross' not in icons
@@ -35,12 +38,12 @@ class Author(MapVisitor):
             chapter = Chapter(text, is_in_sample, is_in_book, is_front_matter)
             self.writer.start_chapter(chapter)
         else:
-            self.writer.append_heading(text, depth)
+            self.writer.append_heading(text, node.depth)
             self.handle_link(node)
         self.convert_html_in(node)
 
-    def convert_html_in(self, node):
-        html = node.find('richcontent')
+    def convert_html_in(self, node: Node):
+        html = node.map_node.find('richcontent')
         self.writer.add_converted_html(html)
 
     def finished(self):

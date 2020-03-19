@@ -1,8 +1,8 @@
 import unittest
 
-from hamcrest import assert_that, equal_to, contains_string, has_key
+from hamcrest import assert_that, contains_string, has_key
 
-from author import Author
+from book.author import Author
 from filing import MockFiler, DirectoryConfig
 from visitor import RawMap
 

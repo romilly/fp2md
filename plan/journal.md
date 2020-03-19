@@ -96,18 +96,12 @@ I am going to use this to create build documentation for Anastasia.
 
 I'll start by working through relevant todo items.
 
-### Done
-
-1. TODO: move finding locations to ChapterWriter
+1. move finding locations to ChapterWriter
     1. add methods add_image, add_code
         1. create methods
         1. comment out directory_config, filer in Author
     1. keep all knowledge of Markua in ChapterWriter and all knowledge of mindmap in Author
 
-
-### Fridge
-
-1. Handle web links
 
 The code is working well enough that I made a wheel. 
 
@@ -119,7 +113,7 @@ I installed the wheel using this command:
  
  `pip3 install dist/fp2md_rareblog-0.0.1-py3-none-any.whl`
  
- ## Using pandoc
+## Using pandoc
  
 I'm going to experiment with using pandoc to *bookify* the converted map.
  
@@ -128,14 +122,9 @@ I'm going to experiment with using pandoc to *bookify* the converted map.
 
 Lots working.
 
-Next:
+## Thursday 19 March 2020
 
-1. Add links for
-    1. markdown
-        1. append contents
-            1.copy images if necessary
-    1. code
-        1. How can I colorize?
-    1. video
-1. Add newpage icon
+I'm going to switch (back) to using *Chain of Responsibility* to handle nodes + depth.
+
+
 

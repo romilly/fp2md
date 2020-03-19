@@ -2,7 +2,7 @@
 import sys
 
 
-from fp2md.author import Author
+from book.author import Author
 from fp2md.filing import Filer, FSFiler, DirectoryConfig
 from fp2md.helpers import read
 from fp2md.visitor import RawMap
