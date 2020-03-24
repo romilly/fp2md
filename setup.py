@@ -3,12 +3,14 @@ import setuptools
 with open("README.md", "r") as fh:
     long_description = fh.read()
 
+# TODO: remove irrelevant material from the package
+# TODO: separate main requirements, dev requirements
 setuptools.setup(
-    name="fp2md-rareblog", # Replace with your own username
+    name="fp2md-rareblog",
     version="0.1.0",
     author="Romilly Cocking",
     author_email="romilly.cocking@gmail.com",
-    description="Convert Freplane mindmapo files to Markdown",
+    description="Convert Freplane mindmap files to Markdown",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/romilly/fp2md",

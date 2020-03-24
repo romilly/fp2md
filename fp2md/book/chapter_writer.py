@@ -49,22 +49,33 @@ class ChapterWriter:
 
     @staticmethod
     def heading(text: str, depth: int):
-        return '\n\n%s %s\n\n' % (((1+depth) * '#'), text)
+        return '\n\n%s %s\n\n' % (((1 + depth) * '#'), text)
 
     def start_chapter(self, chapter: Chapter):
         self.chapter_number += 1
         self.current_chapter = chapter
-        if self.chapter_number == 1 and chapter.is_frontmatter:
-            chapter.append_text('{frontmatter}\n\n')
-            self.has_front_matter = True
+        if self.chapter_number == 1:
+            # TODO: collect title from root
+            chapter.append_text('---\n')
+            chapter.append_text('fontfamily: FiraSans\n')
+            chapter.append_text('fontfamilyoptions: sfdefault\n')
+            chapter.append_text("title: Anastasia builder's guide\n")
+            chapter.append_text("author: Romilly Cocking\n")
+            chapter.append_text('---\n')
+            if chapter.is_frontmatter:
+                chapter.append_text('{frontmatter}\n\n')
+                self.has_front_matter = True
         if self.chapter_number == 2 and self.has_front_matter:
             chapter.append_text('\n\n{mainmatter}\n\n')
-        chapter.append_text('\n\n\\newpage\n\n')
+        self.new_page()
         self.append_heading(chapter.title, 0)
 
+    def new_page(self):
+        self.current_chapter.append_text('\n\n\\newpage\n\n')
+
     def file_name_for(self, chapter: Chapter):
-        name = chapter.title.translate(str.maketrans('', '', string.punctuation)).replace(' ','-')
-        return os.path.join(self.manuscript_dir(),'%02d0-%s.md' % (self.chapter_number, name))
+        name = chapter.title.translate(str.maketrans('', '', string.punctuation)).replace(' ', '-')
+        return os.path.join(self.manuscript_dir(), '%02d0-%s.md' % (self.chapter_number, name))
 
     def list_chapters(self):
         book_location = os.path.join(self.manuscript_dir(), 'Book.txt')
@@ -77,13 +88,18 @@ class ChapterWriter:
             html_text = tostring(html).decode('utf-8')
             self.html_converter.handle(html_text)
 
-    def add_image(self, link_text: str, directory: str, node_text: str):
+    def add_image(self, link_text: str, directory: str, node_text: str, width):
         file_source = os.path.join(directory, link_text)
-        image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False,                                           file_name=os.path.basename(link_text))
+        image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False,
+                                                      file_name=os.path.basename(link_text))
         self.filer.copy_file(file_source, image_location)
-        self.append_text('\n\n![%s](%s)\n\n' % (node_text,
-                             self.directory_config.locate(self.directory_config.images, relative_to_manuscript=True,
-                                                          file_name=os.path.basename(link_text))))
+        decoration = '{ width=%s }' % width if width else '{ width=75% }'
+        self.append_text('\n\n![%s](%s)%s\n\n' % (node_text,
+                                                  self.directory_config.locate(self.directory_config.images,
+                                                                               relative_to_manuscript=True,
+                                                                               file_name=os.path.basename(link_text)),
+                                                  decoration)
+                         )
 
     def append_heading(self, text: str, depth: int):
         if len(text) > 0:
@@ -97,7 +113,7 @@ class ChapterWriter:
         text = read(file_source)
         return text
 
-    def append_code(self,link_text: str,  directory: str, language: str):
+    def append_code(self, link_text: str, directory: str, language: str):
         self.append_text('\n\n```%s\n' % language)
         self.append_text(self.read_map_link(directory, link_text))
         self.append_text('```\n')
@@ -109,4 +125,3 @@ class ChapterWriter:
         if self.current_chapter.is_in_book:
             self.book_chapters.append(name)
         self.filer.file(name, self.current_chapter.contents())
-

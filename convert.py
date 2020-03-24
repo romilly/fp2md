@@ -15,7 +15,7 @@ def convert(path, filer: Filer, directory_config=None):
     Author(filer, directory_config).visit(map)
 
 
-if __name__ == '__main__':
+def run_converter():
     if len(sys.argv) < 2 or len(sys.argv) > 3:
         print('usage: convert.py path_to_map [targetDirectory]')
     map_path = sys.argv[1]
@@ -24,3 +24,7 @@ if __name__ == '__main__':
     else:
         target_dir = None
     convert(map_path, FSFiler(target_dir))
+
+
+if __name__ == '__main__':
+    run_converter()

@@ -51,18 +51,19 @@ class ChapterHandler(BookHandler):
 
 
 class TopicHandler(BookHandler):
-    def finish_converting(self, node: Node):
-        pass
-
     LANGUAGES = {
         'sh': 'bash',
         'c': 'c',
         'py': 'python',
     }
+
     def start_converting(self, node: Node):
-        self.writer.append_heading(node.get('TEXT'), node.depth)
-        self.handle_link(node)
+        if 'broken-line' in node.icons():
+            self.new_page()
+        if 'image' not in node.icons():
+            self.writer.append_heading(node.get('TEXT'), node.depth)
         self.convert_html_in(node)
+        self.handle_link(node)
 
     def can_handle(self, node: Node):
         return node.depth > 1
@@ -74,7 +75,10 @@ class TopicHandler(BookHandler):
         _, extension = os.path.splitext(link_text)
         extension = extension[1:]
         if extension in ['jpg','jpeg','png','gif','svg']:
-            self.writer.add_image(link_text, node.map_directory, node.get('TEXT'))
+            self.writer.add_image(link_text,
+                                  node.map_directory,
+                                  node.get('TEXT'),
+                                  node.get_attribute('width'))
             return
         if extension in self.LANGUAGES:
             language = self.LANGUAGES[extension]
@@ -82,5 +86,11 @@ class TopicHandler(BookHandler):
         if extension == 'md':
             self.writer.add_markdown(link_text, node.map_directory)
         return
+
+    def finish_converting(self, node: Node):
+        pass
+
+    def new_page(self):
+        self.writer.new_page()
 
 
