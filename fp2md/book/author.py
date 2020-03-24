@@ -18,6 +18,7 @@ class Author(MapVisitor):
         self.handlers = BookHandler.build(writer, RootHandler, ChapterHandler, TopicHandler)
 
     def start_converting(self, node: Node):
+        # print('converting %s' % node)
         for handler in self.handlers:
             if handler.can_handle(node):
                 handler.start_converting(node)

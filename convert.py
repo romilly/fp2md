@@ -23,6 +23,7 @@ def run_converter():
         target_dir = sys.argv[2]
     else:
         target_dir = None
+    # print('converting %s %s' % (map_path, target_dir))
     convert(map_path, FSFiler(target_dir))
 
 

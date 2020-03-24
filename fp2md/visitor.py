@@ -32,6 +32,7 @@ class MapVisitor(ABC):
         self.finished()
 
     def visit_node(self, node: Node):
+        # print('visiting %s with %d children' % (node, len(node.children())))
         self.start_converting(node)
         for child in node.children():
             self.visit_node(child)
