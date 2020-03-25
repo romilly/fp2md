@@ -6,7 +6,7 @@ Freeplane to pdf Converter in Python.
 `fp2md` converts a [Freeplane]() mind map to markdown, and then uses `pandoc` to generate pdfs.
 
 The script expects to be called with the path to the mind map as its first argument.
-It will create manuscript and image directories in the same directory as the mind map,
+It will create and populate manuscript and resource directories in the same directory as the mind map,
 and will create Book.txt, Sample.txt and a chapter for each top-level branch of the mind map.
 
 1. Use a mind map to organise content

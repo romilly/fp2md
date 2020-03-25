@@ -6,14 +6,13 @@ You will need to install Freeplane if you have not done so. If you want to mark 
 
 ## Creating a book
 
-1. Create the outline as a Freeplane mindmap called `contents`.
-1. Under it, create a directory named `manuscript` and a sub-directory named `resources`.
+1. Create the outline as a Freeplane mindmap.
 1. Create chapters as top-level branches.
     1. Create the branches in the same order that they should appear in the book
     1. The text of the branch should be the title of the chapter.
 1. Add topics and sub-topics as branches and sub-branches of their chapters. You can add branches to any depth.
 1. Add branches with *links* to add links to local resources, current or planned. These should be filenames without a preceding path. E.G. `author.jpg`, `example.svg` images should have an extension of `jpg`, `jpeg`, `png`, `gif` or `svg`. The text of the branch will be used as the caption for the image.
-1. Place local resources in the `resources` directory as you create them.
+
 
 Run `create.py` from inside the manuscript directory.
 
