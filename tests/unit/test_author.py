@@ -9,8 +9,8 @@ from fp2md.visitor import RawMap
 
 class AuthorTestCase(unittest.TestCase):
     def setUp(self) -> None:
-        self.filer = MockFiler()
-        self.author = Author(self.filer, DirectoryConfig())
+        self.filer = MockFiler(DirectoryConfig('foo'))
+        self.author = Author(self.filer)
 
     def test_files_chapters(self):
         contents = """

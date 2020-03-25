@@ -30,9 +30,9 @@ class Chapter:
 
 
 class ChapterWriter:
-    def __init__(self, filer: Filer, directory_config: DirectoryConfig):
+    def __init__(self, filer: Filer):
         self.filer = filer
-        self.directory_config = directory_config
+        self.directory_config = filer.directory_config
         self.html_converter = HTML2Text(out=self.append_text)
         self.current_chapter = None
         self.chapter_number = 0

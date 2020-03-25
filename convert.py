@@ -8,11 +8,9 @@ from fp2md.helpers import read
 from fp2md.visitor import RawMap
 
 
-def convert(path, filer: Filer, directory_config=None):
-    directory_config = directory_config or DirectoryConfig()
+def convert(path, filer: Filer):
     map = RawMap(read(path), path)
-    # TODO: move directory_config from constructor to visit
-    Author(filer, directory_config).visit(map)
+    Author(filer).visit(map)
 
 
 def run_converter():
@@ -24,7 +22,7 @@ def run_converter():
     else:
         target_dir = None
     # print('converting %s %s' % (map_path, target_dir))
-    convert(map_path, FSFiler(target_dir))
+    convert(map_path, FSFiler(DirectoryConfig(target_dir)))
 
 
 if __name__ == '__main__':
