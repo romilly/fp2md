@@ -42,8 +42,8 @@ class ChapterHandler(BookHandler):
             is_front_matter = True
         else:
             is_front_matter = False
-        chapter = Chapter(node.get('TEXT'), is_in_sample, is_in_book, is_front_matter)
-        self.writer.start_chapter(chapter)
+        chapter = Chapter(node.get('TEXT'), is_front_matter)
+        self.writer.start_chapter(chapter, is_in_sample, is_in_book )
         self.convert_html_in(node)
 
     def can_handle(self, node: Node):

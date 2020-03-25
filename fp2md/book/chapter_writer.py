@@ -5,15 +5,14 @@ from xml.etree.ElementTree import tostring
 
 from html2text import HTML2Text
 
-from fp2md.filing import DirectoryConfig, Filer
+from fp2md.filing import Filer
 from fp2md.helpers import read
 
 
 class Chapter:
-    def __init__(self, title, is_in_sample, is_in_book, is_frontmatter):
+    def __init__(self, title, is_frontmatter):
         self.title = title
-        self.is_in_sample = is_in_sample
-        self.is_in_book = is_in_book
+
         self.is_frontmatter = is_frontmatter
         self._contents = StringIO()
 
@@ -51,9 +50,14 @@ class ChapterWriter:
     def heading(text: str, depth: int):
         return '\n\n%s %s\n\n' % (((1 + depth) * '#'), text)
 
-    def start_chapter(self, chapter: Chapter):
+    def start_chapter(self, chapter: Chapter, is_in_sample, is_in_book):
         self.chapter_number += 1
         self.current_chapter = chapter
+        name = self.file_name_for(self.current_chapter)
+        if is_in_sample:
+            self.sample_chapters.append(name)
+        if is_in_book:
+            self.book_chapters.append(name)
         if self.chapter_number == 1:
             # TODO: collect title from root
             chapter.append_text('---\n')
@@ -120,8 +124,4 @@ class ChapterWriter:
 
     def finish_chapter(self):
         name = self.file_name_for(self.current_chapter)
-        if self.current_chapter.is_in_sample:
-            self.sample_chapters.append(name)
-        if self.current_chapter.is_in_book:
-            self.book_chapters.append(name)
         self.filer.file(name, self.current_chapter.contents())
