@@ -3,12 +3,12 @@ import sys
 
 
 from fp2md.book.author import Author
-from fp2md.filing import Filer, FSFiler, DirectoryConfig, BookFiler
+from fp2md.filing import Filer, FSFiler, BookFiler
 from fp2md.helpers import read
 from fp2md.visitor import RawMap
 
 
-def convert(path, filer: Filer):
+def convert(path, filer: BookFiler):
     map = RawMap(read(path), path)
     Author(filer).visit(map)
 
@@ -23,8 +23,7 @@ def run_converter():
         target_dir = None
     # TODO: add logging
     # print('converting %s %s' % (map_path, target_dir))
-    config = DirectoryConfig(target_dir)
-    convert(map_path, BookFiler(FSFiler(config), config))
+    convert(map_path, BookFiler(FSFiler(target_dir)))
 
 
 if __name__ == '__main__':

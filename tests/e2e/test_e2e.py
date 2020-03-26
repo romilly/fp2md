@@ -7,7 +7,7 @@ from convert import convert
 from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
-from fp2md.filing import FSFiler, DirectoryConfig, BookFiler
+from fp2md.filing import FSFiler, BookFiler
 
 DATA_DIRECTORY = 'test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
@@ -55,8 +55,8 @@ class ConverterTest(TestCase):
 
     def convert_test_map(self, test_map):
         source = join(DATA_DIRECTORY, 'source')
-        config = DirectoryConfig(TEST_DIRECTORY)
-        fs_filer = BookFiler(FSFiler(config),config)
+        config = TEST_DIRECTORY
+        fs_filer = BookFiler(FSFiler(TEST_DIRECTORY))
         # fs_filer = FSFiler(config)
         convert(os.path.join(source, test_map), fs_filer)
 
