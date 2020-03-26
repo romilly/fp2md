@@ -1,5 +1,5 @@
 from fp2md.book.book_handlers import BookHandler, RootHandler, ChapterHandler, TopicHandler
-from fp2md.book.chapter_writer import ChapterWriter, Filer
+from fp2md.book.chapter_writer import ChapterWriter, BookFiler
 from fp2md.visitor import MapVisitor
 from fp2md.node_handlers import Node
 
@@ -9,7 +9,7 @@ class Author(MapVisitor):
                       'pencil': '{mainmatter}',
     }
 
-    def __init__(self, filer: Filer):
+    def __init__(self, filer: BookFiler):
         MapVisitor.__init__(self)
         writer = ChapterWriter(filer)
         self.at_first_chapter = True

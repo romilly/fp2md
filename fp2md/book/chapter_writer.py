@@ -3,12 +3,12 @@ from xml.etree.ElementTree import tostring
 from html2text import HTML2Text
 
 from fp2md.book.markdown_document import MarkdownDocument
-from fp2md.filing import Filer
+from fp2md.filing import BookFiler
 from fp2md.helpers import read
 
 
 class ChapterWriter:
-    def __init__(self, filer: Filer):
+    def __init__(self, filer: BookFiler):
         self.filer = filer
         self.directory_config = filer.directory_config
         self.html_converter = HTML2Text(out=self.append_text)
