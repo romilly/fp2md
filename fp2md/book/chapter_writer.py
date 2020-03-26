@@ -54,7 +54,7 @@ class ChapterWriter:
 
     def add_image(self, link_text: str, directory: str, node_text: str, width):
         file_source = os.path.join(directory, link_text)
-        image_location = self.directory_config.locate(self.directory_config.IMAGES, relative_to_manuscript=False,
+        image_location = self.directory_config.locate_relative(self.directory_config.IMAGES,
                                                       file_name=os.path.basename(link_text))
         self.filer.copy_file(file_source, image_location)
         decoration = '{ width=%s }' % width if width else '{ width=75% }'
@@ -63,9 +63,8 @@ class ChapterWriter:
                                                 decoration)
 
     def relative_image_location(self, link_text):
-        return self.directory_config.locate(self.directory_config.IMAGES,
-                                            relative_to_manuscript=True,
-                                            file_name=os.path.basename(link_text))
+        return os.path.join(self.directory_config.IMAGES,
+                            os.path.basename(link_text))
 
     def append_heading(self, text: str, depth: int):
         if len(text) > 0:

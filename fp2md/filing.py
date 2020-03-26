@@ -13,12 +13,17 @@ class DirectoryConfig:
     def __init__(self, target_directory: str):
         self.target_directory = target_directory
 
-    def locate(self, directory, relative_to_manuscript = True, file_name = None):
-        paths = [] if relative_to_manuscript else [self.MANUSCRIPT]
+    def locate(self, directory, file_name):
+        paths = [directory, file_name]
+        return os.path.join(*paths)
+
+    def locate_relative(self, directory, file_name):
+        paths = [self.MANUSCRIPT]
         paths += [directory]
         if file_name:
             paths += [file_name]
         return os.path.join(*paths)
+
 
     def create_dirs(self, filer: 'Filer'):
         for directory in self.RESOURCES, self.IMAGES, self.CODE:
@@ -44,13 +49,10 @@ class Filer(ABC):
 
 
 class BookFiler(Filer):
-    def create_dirs(self, local_path):
-        self.filer.create_dirs(local_path)
-
-    # MANUSCRIPT = 'manuscript'
-    # RESOURCES = 'resources'
-    # IMAGES = os.path.join(RESOURCES, 'images')
-    # CODE = os.path.join(RESOURCES, 'code')
+    MANUSCRIPT = 'manuscript'
+    RESOURCES = 'resources'
+    IMAGES = os.path.join(RESOURCES, 'images')
+    CODE = os.path.join(RESOURCES, 'code')
 
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         Filer.__init__(self, directory_config)
@@ -61,6 +63,9 @@ class BookFiler(Filer):
 
     def copy_file(self, source_path: str, target_file_name: str):
         self.filer.copy_file(source_path, target_file_name)
+
+    def create_dirs(self, local_path):
+        self.filer.create_dirs(local_path)
 
 
 class FSFiler(Filer):
