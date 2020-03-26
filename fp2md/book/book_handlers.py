@@ -31,6 +31,10 @@ class RootHandler(BookHandler):
 
 
 class ChapterHandler(BookHandler):
+    def __init__(self, writer: ChapterWriter):
+        BookHandler.__init__(self, writer)
+        self.chapter_number = 1
+
     def finish_converting(self, node: Node):
         self.writer.finish_chapter()
 
@@ -42,9 +46,10 @@ class ChapterHandler(BookHandler):
             is_front_matter = True
         else:
             is_front_matter = False
-        chapter = Chapter(node.get('TEXT'), is_front_matter)
+        chapter = Chapter(node.get('TEXT'), self.chapter_number)
         self.writer.start_chapter(chapter, is_in_sample, is_in_book )
         self.convert_html_in(node)
+        self.chapter_number += 1
 
     def can_handle(self, node: Node):
         return node.depth == 1
