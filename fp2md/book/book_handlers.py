@@ -1,7 +1,8 @@
 import os
 from abc import ABC
 
-from fp2md.book.chapter_writer import ChapterWriter, Chapter
+from fp2md.book.chapter_writer import ChapterWriter
+from fp2md.book.markdown_document import Cover, Chapter
 from fp2md.node_handlers import NodeHandler, Node
 
 
@@ -27,7 +28,9 @@ class RootHandler(BookHandler):
         return node.depth == 0
 
     def start_converting(self, node: Node):
-        pass
+        cover = Cover(node.get('TEXT'), 'Romilly Cocking')
+        self.writer.start_markdown_document(cover, False, False)
+        self.writer.finish_document()
 
 
 class ChapterHandler(BookHandler):
@@ -36,18 +39,14 @@ class ChapterHandler(BookHandler):
         self.chapter_number = 1
 
     def finish_converting(self, node: Node):
-        self.writer.finish_chapter()
+        self.writer.finish_document()
 
     def start_converting(self, node: Node):
         icons = node.icons()
         is_in_sample = 'tick' in icons
         is_in_book = 'cross' not in icons
-        if 'gohome' in icons:
-            is_front_matter = True
-        else:
-            is_front_matter = False
         chapter = Chapter(node.get('TEXT'), self.chapter_number)
-        self.writer.start_chapter(chapter, is_in_sample, is_in_book )
+        self.writer.start_markdown_document(chapter, is_in_book, is_in_sample)
         self.convert_html_in(node)
         self.chapter_number += 1
 

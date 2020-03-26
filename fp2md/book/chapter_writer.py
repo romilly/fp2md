@@ -2,7 +2,7 @@ import os
 from xml.etree.ElementTree import tostring
 from html2text import HTML2Text
 
-from fp2md.book.markdown_document import Chapter
+from fp2md.book.markdown_document import MarkdownDocument
 from fp2md.filing import Filer
 from fp2md.helpers import read
 
@@ -12,7 +12,7 @@ class ChapterWriter:
         self.filer = filer
         self.directory_config = filer.directory_config
         self.html_converter = HTML2Text(out=self.append_text)
-        self.current_chapter = None
+        self.current_document = None
         self.has_front_matter = False
         self.book_chapters = []
         self.sample_chapters = []
@@ -22,25 +22,25 @@ class ChapterWriter:
         return self.directory_config.manuscript
 
     def append_text(self, text):
-        self.current_chapter.append_text(text)
+        self.current_document.append_text(text)
 
     @staticmethod
     def heading(text: str, depth: int):
         return '\n\n%s %s\n\n' % (((1 + depth) * '#'), text)
 
-    def start_chapter(self, chapter: Chapter, is_in_sample, is_in_book):
-        self.current_chapter = chapter
-        name = self.file_name_for(self.current_chapter)
+    def start_markdown_document(self, document: MarkdownDocument, is_in_book=True, is_in_sample=False):
+        self.current_document = document
+        name = self.file_name_for(self.current_document)
         if is_in_sample:
             self.sample_chapters.append(name)
         if is_in_book:
             self.book_chapters.append(name)
 
     def new_page(self):
-        self.current_chapter.new_page()
+        self.current_document.new_page()
 
-    def file_name_for(self, chapter: Chapter):
-        return os.path.join(self.manuscript_dir(), chapter.file_name())
+    def file_name_for(self, document: MarkdownDocument):
+        return os.path.join(self.manuscript_dir(), document.file_name())
 
     def list_chapters(self):
         book_location = os.path.join(self.manuscript_dir(), 'Book.txt')
@@ -59,9 +59,9 @@ class ChapterWriter:
                                                       file_name=os.path.basename(link_text))
         self.filer.copy_file(file_source, image_location)
         decoration = '{ width=%s }' % width if width else '{ width=75% }'
-        self.current_chapter.append_image_link(node_text,
-                                               self.relative_image_location(link_text),
-                                               decoration)
+        self.current_document.append_image_link(node_text,
+                                                self.relative_image_location(link_text),
+                                                decoration)
 
     def relative_image_location(self, link_text):
         return self.directory_config.locate(self.directory_config.images,
@@ -75,7 +75,8 @@ class ChapterWriter:
     def add_markdown(self, link_text: str, directory: str):
         self.append_text(self.read_map_link(directory, link_text))
 
-    def read_map_link(self, directory, link_text):
+    @staticmethod
+    def read_map_link(directory, link_text):
         file_source = os.path.join(directory, link_text)
         text = read(file_source)
         return text
@@ -85,9 +86,9 @@ class ChapterWriter:
         self.append_text(self.read_map_link(directory, link_text))
         self.append_text('```\n')
 
-    def finish_chapter(self):
-        name = self.file_name_for(self.current_chapter)
-        self.filer.file(name, self.current_chapter.contents())
+    def finish_document(self):
+        name = self.file_name_for(self.current_document)
+        self.filer.file(name, self.current_document.contents())
 
     def chapter_number(self):
-        return self.current_chapter.chapter_number
+        return self.current_document.chapter_number
