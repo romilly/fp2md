@@ -3,14 +3,15 @@ import unittest
 from hamcrest import assert_that, contains_string, has_key
 
 from fp2md.book.author import Author
-from fp2md.filing import MockFiler, DirectoryConfig
+from fp2md.filing import MockFiler, DirectoryConfig, BookFiler
 from fp2md.visitor import RawMap
 
 
 class AuthorTestCase(unittest.TestCase):
     def setUp(self) -> None:
-        self.filer = MockFiler(DirectoryConfig('foo'))
-        self.author = Author(self.filer)
+        config = DirectoryConfig('foo')
+        self.mock_filer = MockFiler(config)
+        self.author = Author(BookFiler(self.mock_filer, config))
 
     def test_files_chapters(self):
         contents = """
@@ -24,15 +25,15 @@ class AuthorTestCase(unittest.TestCase):
             </map>"""
         map = RawMap(contents, '')
         self.author.visit(map)
-        self.assertEqual(5, len(self.filer.contents()))
-        contents = self.filer.contents()['manuscript/010-Introduction.md']
+        self.assertEqual(5, len(self.mock_filer.contents()))
+        contents = self.mock_filer.contents()['manuscript/010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
         assert_that(contents, contains_string('## About the author'))
-        contents = self.filer.contents()['manuscript/020-Interesting-stuff.md']
+        contents = self.mock_filer.contents()['manuscript/020-Interesting-stuff.md']
         assert_that(contents, contains_string('# Interesting stuff'))
 
     def test_files_http_link(self):
-        self.filer.file('author.jpg', 'dummy jpeg file')
+        self.mock_filer.file('author.jpg', 'dummy jpeg file')
         contents = """
             <map>
                 <node>
@@ -43,9 +44,9 @@ class AuthorTestCase(unittest.TestCase):
             </map>"""
         map = RawMap(contents, '')
         self.author.visit(map)
-        intro = self.filer.contents()['manuscript/010-Introduction.md']
+        intro = self.mock_filer.contents()['manuscript/010-Introduction.md']
         assert_that(intro, contains_string('[Romilly](resources/images/author.jpg)'))
-        assert_that(self.filer.contents(),has_key('manuscript/resources/images/author.jpg'))
+        assert_that(self.mock_filer.contents(), has_key('manuscript/resources/images/author.jpg'))
 
 
 if __name__ == '__main__':

@@ -38,11 +38,20 @@ class Filer(ABC):
     def copy_file(self, source_path: str, target_file_name: str):
         pass
 
+    @abstractmethod
     def create_dirs(self, local_path):
         pass
 
 
 class BookFiler(Filer):
+    def create_dirs(self, local_path):
+        self.filer.create_dirs(local_path)
+
+    # MANUSCRIPT = 'manuscript'
+    # RESOURCES = 'resources'
+    # IMAGES = os.path.join(RESOURCES, 'images')
+    # CODE = os.path.join(RESOURCES, 'code')
+
     def __init__(self, filer: Filer, directory_config: DirectoryConfig):
         Filer.__init__(self, directory_config)
         self.filer = filer
@@ -79,6 +88,9 @@ class FSFiler(Filer):
 
 
 class MockFiler(Filer):
+    def create_dirs(self, local_path):
+        pass
+
     def __init__(self, directory_config: DirectoryConfig):
         Filer.__init__(self, directory_config)
         self._contents = {}
