@@ -28,7 +28,9 @@ class RootHandler(BookHandler):
         return node.depth == 0
 
     def start_converting(self, node: Node):
-        cover = Cover(node.get('TEXT'), 'Romilly Cocking')
+        title = node.get('TEXT')
+        title = title.replace('\n', ' ') if title else ''
+        cover = Cover(title, 'Romilly Cocking')
         self.writer.start_markdown_document(cover, False, False)
         self.writer.finish_document()
 

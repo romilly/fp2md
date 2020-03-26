@@ -55,10 +55,6 @@ class Chapter(MarkdownDocument):
         MarkdownDocument.__init__(self)
         self.title = title
         self.chapter_number = chapter_number
-        if self.chapter_number == 1:
-            self.append_text('{frontmatter}\n\n')
-        if self.chapter_number == 2:
-            self.append_text('\n\n{mainmatter}\n\n')
         self.new_page()
         self.append_heading(title, 0)
 
