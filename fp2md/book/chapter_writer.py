@@ -19,8 +19,7 @@ class ChapterWriter:
         self.directory_config.create_dirs(self.filer)
 
     def manuscript_dir(self):
-        return self.directory_config.manuscript
-
+        return self.directory_config.MANUSCRIPT
     def append_text(self, text):
         self.current_document.append_text(text)
 
@@ -55,7 +54,7 @@ class ChapterWriter:
 
     def add_image(self, link_text: str, directory: str, node_text: str, width):
         file_source = os.path.join(directory, link_text)
-        image_location = self.directory_config.locate(self.directory_config.images, relative_to_manuscript=False,
+        image_location = self.directory_config.locate(self.directory_config.IMAGES, relative_to_manuscript=False,
                                                       file_name=os.path.basename(link_text))
         self.filer.copy_file(file_source, image_location)
         decoration = '{ width=%s }' % width if width else '{ width=75% }'
@@ -64,7 +63,7 @@ class ChapterWriter:
                                                 decoration)
 
     def relative_image_location(self, link_text):
-        return self.directory_config.locate(self.directory_config.images,
+        return self.directory_config.locate(self.directory_config.IMAGES,
                                             relative_to_manuscript=True,
                                             file_name=os.path.basename(link_text))
 

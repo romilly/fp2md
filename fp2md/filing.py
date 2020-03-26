@@ -5,26 +5,24 @@ from os.path import normpath
 
 
 class DirectoryConfig:
-    def __init__(self, target_directory: str, manuscript='manuscript', resources='resources', images='images', code='code',):
+    MANUSCRIPT = 'manuscript'
+    RESOURCES = 'resources'
+    IMAGES = os.path.join(RESOURCES, 'images')
+    CODE = os.path.join(RESOURCES, 'code')
+
+    def __init__(self, target_directory: str):
         self.target_directory = target_directory
-        self.manuscript = manuscript
-        self.resources = resources
-        self.images = images
-        self.code = code
-        self.images = os.path.join(self.resources, self.images)
-        self.code = os.path.join(self.resources, self.code)
 
     def locate(self, directory, relative_to_manuscript = True, file_name = None):
-        paths = [] if relative_to_manuscript else [self.manuscript]
+        paths = [] if relative_to_manuscript else [self.MANUSCRIPT]
         paths += [directory]
         if file_name:
             paths += [file_name]
         return os.path.join(*paths)
 
     def create_dirs(self, filer: 'Filer'):
-        for directory in self.resources, self.images, self.code:
-            directory = self.locate(directory, relative_to_manuscript=False)
-            filer.create_dirs(directory)
+        for directory in self.RESOURCES, self.IMAGES, self.CODE:
+            filer.create_dirs(os.path.join(self.MANUSCRIPT, directory))
 
 
 class Filer(ABC):
@@ -37,11 +35,23 @@ class Filer(ABC):
         pass
 
     @abstractmethod
-    def copy_file(self, source_path, target_file_name):
+    def copy_file(self, source_path: str, target_file_name: str):
         pass
 
     def create_dirs(self, local_path):
         pass
+
+
+class BookFiler(Filer):
+    def __init__(self, filer: Filer, directory_config: DirectoryConfig):
+        Filer.__init__(self, directory_config)
+        self.filer = filer
+
+    def file(self, file_name: str, text: str):
+        self.filer.file(file_name, text)
+
+    def copy_file(self, source_path: str, target_file_name: str):
+        self.filer.copy_file(source_path, target_file_name)
 
 
 class FSFiler(Filer):

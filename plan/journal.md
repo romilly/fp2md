@@ -120,7 +120,8 @@ I'm going to experiment with using pandoc to *bookify* the converted map.
 
 ## Wednesday 18 March 2020
 
-Lots working.
+I've been using this daily. It works very well.
+
 
 ## Thursday 19 March 2020
 
@@ -130,6 +131,23 @@ Lots of simplification.
 
 I am happy with the codebase; I think it will be easy to add course generators.
 
+
+## Thursday 26 March 2020
+
+Today:
+
+1. ~~Capture book title from root and add extra latex stuff~~
+1. ~~add basic logging with logzero (sorry, Nat!)~~
+1. Fix manuscript directory structure 
+    1. Introduce constant locations in DirectoryConfig
+    1. Create BookFiler(FSFiler, DirectoryConfig)
+    1. MockFiler(Filer, DirectoryConfig)
+    1. Remove DirectoryConfig from ChapterWriter
+1. Delete generated markdown before re-gen
+1. Add first/last segment selection for code
+1. Modify script so it takes a project root and path to map.
+1. Set up a new PyCharm external task so I can just click on a file and build a book.
+1. Add a linked image in the root to the cover?
 
 
 
