@@ -1,8 +1,10 @@
 import os
+import re
 from abc import ABC
 
 from fp2md.book.chapter_writer import ChapterWriter
 from fp2md.book.markdown_document import Cover, Chapter
+from fp2md.helpers import read
 from fp2md.node_handlers import NodeHandler, Node
 
 
@@ -88,9 +90,10 @@ class TopicHandler(BookHandler):
             return
         if extension in self.LANGUAGES:
             language = self.LANGUAGES[extension]
-            self.writer.append_code(link_text, node.map_directory, language)
+            code = self.get_code_span(node)
+            self.writer.append_code(code, language)
         if extension == 'md':
-            self.writer.add_markdown(link_text, node.map_directory)
+            self.writer.append_text(self.read_from_map_link(node))
         return
 
     def finish_converting(self, node: Node):
@@ -99,4 +102,30 @@ class TopicHandler(BookHandler):
     def new_page(self):
         self.writer.new_page()
 
+    @staticmethod
+    def read_from_map_link(node: Node):
+        link_text = node.get('LINK')
+        file_source = os.path.join(node.map_directory, link_text)
+        text = read(file_source)
+        return text
 
+    def get_code_span(self, node: Node):
+        code = self.read_from_map_link(node)
+        start_re = node.get_attribute('start')
+        end_re = node.get_attribute('end')
+        if start_re is None and end_re is None:
+            return code
+        code_lines = code.split('\n')
+        start_re = re.compile(start_re or '') # '' matches anything
+        end_re = re.compile(end_re or '$^') # '$^' can't match
+        start_line = 0
+        end_line = len(code_lines)
+        for line_number, line in enumerate(code_lines):
+            if start_re.search(line):
+                start_line = line_number
+                break
+        for line_number, line in enumerate(code_lines):
+            if line_number > start_line and end_re.search(line):
+                end_line = line_number
+                break
+        return '\n'.join(code_lines[start_line:end_line])

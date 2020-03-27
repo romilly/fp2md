@@ -138,17 +138,14 @@ Today:
 
 1. ~~Capture book title from root and add extra latex stuff~~
 1. ~~add basic logging with logzero (sorry, Nat!)~~
-1. Fix manuscript directory structure 
-    1. Introduce constant locations in DirectoryConfig
-    1. Create BookFiler(FSFiler, DirectoryConfig)
-    1. MockFiler(Filer, DirectoryConfig)
-    1. Remove DirectoryConfig from ChapterWriter
-1. Delete generated markdown before re-gen
-1. Add first/last segment selection for code
-1. Modify script so it takes a project root and path to map.
-1. Set up a new PyCharm external task so I can just click on a file and build a book.
+1. ~~Fix manuscript directory structure~~ 
 1. Add a linked image in the root to the cover?
 
 
+## Friday 27 March 2020
 
-
+Today:
+1. ~~Go for 100% test coverage~~
+1. Add first/last segment selection for code
+1. Modify script so it takes a project root and path to map.
+1. Set up a new PyCharm external task so I can just click on a file and build a book.

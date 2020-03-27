@@ -60,7 +60,22 @@ class ConverterTest(TestCase):
         check_file_contains('Book.txt', '010-Introduction.md', '020-Chapter-One.md','030-Chapter-Two.md')
         check_image('road_sign.png')
 
-    def convert_test_map(self, test_map):
+    def test_handles_code_spans(self):
+        test_map = 'MyBookOfCode.mm'
+        self.convert_test_map(test_map)
+        check_file_contains('000-Cover.md', 'title: My Book')
+        check_file_contains('010-Chapter-1.md', 'python','# start here')
+        check_file_contains('020-Chapter-2.md', 'python')
+        check_file_excludes('020-Chapter-2.md', '# start here')
+        check_file_contains('030-Chapter-3.md', 'python', '# start here', 'class')
+        check_file_excludes('030-Chapter-3.md', '# bye bye')
+
+
+
+    @staticmethod
+    def convert_test_map(test_map):
         source = join(DATA_DIRECTORY, 'source')
         fs_filer = BookFiler(FSFiler(TEST_DIRECTORY))
         convert(os.path.join(source, test_map), fs_filer)
+
+

@@ -61,9 +61,9 @@ class ChapterWriter:
         text = read(file_source)
         return text
 
-    def append_code(self, link_text: str, directory: str, language: str):
+    def append_code(self, code: str,  language: str):
         self.append_text('\n\n```%s\n' % language)
-        self.append_text(self.read_map_link(directory, link_text))
+        self.append_text(code)
         self.append_text('```\n')
 
     def finish_document(self):
