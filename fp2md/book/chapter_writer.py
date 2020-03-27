@@ -17,15 +17,8 @@ class ChapterWriter:
         self.sample_chapters = []
         self.filer.create_dirs()
 
-    # def manuscript_dir(self):
-    #     return self.directory_config.MANUSCRIPT
-
     def append_text(self, text):
         self.current_document.append_text(text)
-
-    @staticmethod
-    def heading(text: str, depth: int):
-        return '\n\n%s %s\n\n' % (((1 + depth) * '#'), text)
 
     def start_markdown_document(self, document: MarkdownDocument, is_in_book=True, is_in_sample=False):
         self.current_document = document
@@ -36,9 +29,6 @@ class ChapterWriter:
 
     def new_page(self):
         self.current_document.new_page()
-
-    # def file_name_for(self, document: MarkdownDocument):
-    #     return os.path.join(self.manuscript_dir(), document.file_name())
 
     def list_chapters(self):
         book_location = 'Book.txt'
@@ -60,8 +50,7 @@ class ChapterWriter:
                                                 decoration)
 
     def append_heading(self, text: str, depth: int):
-        if len(text) > 0:
-            self.append_text(self.heading(text, depth))
+        self.current_document.append_heading(text, depth)
 
     def add_markdown(self, link_text: str, directory: str):
         self.append_text(self.read_map_link(directory, link_text))
@@ -79,6 +68,3 @@ class ChapterWriter:
 
     def finish_document(self):
         self.filer.file_document(self.current_document.file_name(), self.current_document.contents())
-
-    def chapter_number(self):
-        return self.current_document.chapter_number

@@ -54,9 +54,10 @@
 </stylenode>
 </map_styles>
 </hook>
-<hook NAME="AutomaticEdgeColor" COUNTER="3" RULE="ON_BRANCH_CREATION"/>
-<node TEXT="Introduction" POSITION="right" ID="ID_504941385" CREATED="1566666105643" MODIFIED="1566666199743">
+<hook NAME="AutomaticEdgeColor" COUNTER="4" RULE="ON_BRANCH_CREATION"/>
+<node TEXT="Introduction" POSITION="right" ID="ID_504941385" CREATED="1566666105643" MODIFIED="1585309736090">
 <icon BUILTIN="gohome"/>
+<icon BUILTIN="button_ok"/>
 <edge COLOR="#808080"/>
 <richcontent TYPE="NOTE">
 
@@ -89,8 +90,10 @@
 </html>
 </richcontent>
 <node TEXT="surprise" ID="ID_142531713" CREATED="1566744811076" MODIFIED="1566745061384" LINK="images/road_sign.png"/>
-<node TEXT="" ID="ID_354529635" CREATED="1584525637908" MODIFIED="1584525671857" LINK="../../../authoring.md"/>
-<node TEXT="" ID="ID_1472867530" CREATED="1584544407127" MODIFIED="1584544441376" LINK="../../../convert.py"/>
+<node TEXT="don&apos;t include my title" ID="ID_354529635" CREATED="1584525637908" MODIFIED="1585311565560" LINK="../../../authoring.md">
+<icon BUILTIN="image"/>
+</node>
+<node TEXT="" ID="ID_1472867530" CREATED="1584544407127" MODIFIED="1585309764968" LINK="../../../convert.py"/>
 </node>
 <node TEXT="Chapter Two" POSITION="right" ID="ID_1984726842" CREATED="1566666094999" MODIFIED="1566666178479">
 <edge COLOR="#808080"/>
@@ -121,7 +124,9 @@
 </html>
 </richcontent>
 </node>
-<node TEXT="topic B" ID="ID_1367553901" CREATED="1583673856602" MODIFIED="1583673886175"><richcontent TYPE="NOTE">
+<node TEXT="topic B" ID="ID_1367553901" CREATED="1583673856602" MODIFIED="1585309476216">
+<icon BUILTIN="broken-line"/>
+<richcontent TYPE="NOTE">
 
 <html>
   <head>
@@ -135,6 +140,11 @@
 </html>
 </richcontent>
 </node>
+</node>
+<node TEXT="Ignored" POSITION="right" ID="ID_1752046508" CREATED="1585309785154" MODIFIED="1585310420777">
+<icon BUILTIN="button_cancel"/>
+<icon BUILTIN="clapper"/>
+<edge COLOR="#808080"/>
 </node>
 </node>
 </map>

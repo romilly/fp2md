@@ -1,0 +1,10 @@
+[run]
+source =
+    fp2md
+    tests
+
+[report]
+exclude_lines =
+    pragma: no cover
+    @abstractmethod
+show_missing = true

@@ -1,5 +1,6 @@
 import string
 from abc import ABC, abstractmethod
+from datetime import datetime
 from io import StringIO
 
 TABLE = str.maketrans('', '', string.punctuation)
@@ -39,11 +40,13 @@ class MarkdownDocument(ABC):
 class Cover(MarkdownDocument):
     def __init__(self, title, author):
         MarkdownDocument.__init__(self)
+        rendered = datetime.now().strftime('%A %d %B - %I:%M:%S %p')
         self.append_text('---\n')
         self.append_text('fontfamily: FiraSans\n')
         self.append_text('fontfamilyoptions: sfdefault\n')
         self.append_text("title: %s\n" % title)
         self.append_text("author: %s\n" % author)
+        self.append_text("date: %s\n" % rendered)
         self.append_text('---\n')
 
     def file_name(self):

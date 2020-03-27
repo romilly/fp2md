@@ -1,3 +1,3 @@
-__author__ = 'romilly'
+__author__ = 'romilly' # pragma: no cover
 
 # TODO: add doc comments throughout

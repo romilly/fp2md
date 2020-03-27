@@ -1,9 +1,6 @@
 import os
 from abc import ABC, abstractmethod
-
 from lxml import etree
-
-from fp2md.helpers import read
 from fp2md.node_handlers import Node
 
 
@@ -16,11 +13,6 @@ class RawMap:
         return os.path.split(self.map_location)[0]
 
 
-    @classmethod
-    def from_file(cls, map_location):
-        return RawMap(read(map_location), map_location)
-
-
 class MapVisitor(ABC):
     def __init__(self):
         self.map_directory = None
@@ -29,7 +21,6 @@ class MapVisitor(ABC):
         fm = etree.XML(raw_map.map_contents)
         root = Node(fm.find('node'), raw_map.map_directory())
         self.visit_node(root)
-        self.finished()
 
     def visit_node(self, node: Node):
         # print('visiting %s with %d children' % (node, len(node.children())))
@@ -43,10 +34,5 @@ class MapVisitor(ABC):
         pass
 
     @abstractmethod
-    def finished(self):
-        pass
-
     def finish_converting(self, node):
         pass
-
-

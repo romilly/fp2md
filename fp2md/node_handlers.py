@@ -25,9 +25,7 @@ class Node:
         icons = self.map_node.findall('icon')
         if len(icons):
             for icon in icons:
-                id = icon.get('BUILTIN')
-                if id:
-                    result.append(id)
+                result.append(icon.get('BUILTIN'))
         return result
 
 
@@ -43,4 +41,3 @@ class NodeHandler(ABC):
     @abstractmethod
     def finish_converting(self, node: Node):
         pass
-

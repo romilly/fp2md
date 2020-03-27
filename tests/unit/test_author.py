@@ -46,7 +46,3 @@ class AuthorTestCase(unittest.TestCase):
         intro = self.mock_filer.contents()['manuscript/010-Introduction.md']
         assert_that(intro, contains_string('[Romilly](resources/images/author.jpg)'))
         assert_that(self.mock_filer.contents(), has_key('manuscript/resources/images/author.jpg'))
-
-
-if __name__ == '__main__':
-    unittest.main()

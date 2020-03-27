@@ -2,21 +2,21 @@ import os
 import shutil
 from unittest import TestCase
 import unittest
-from hamcrest import assert_that, contains_string
+from hamcrest import assert_that, contains_string, is_not
 from convert import convert
 from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
 from fp2md.filing import FSFiler, BookFiler
 
-DATA_DIRECTORY = 'test-data'
+DATA_DIRECTORY = 'tests/test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
 MANUSCRIPT =  join(TEST_DIRECTORY, 'manuscript')
 IMAGES = join(MANUSCRIPT, 'resources', 'images')
 
 
 def prepare_test_directories():
-    if os.path.exists(TEST_DIRECTORY):
+    if os.path.exists(TEST_DIRECTORY):  # pragma: no cover
         shutil.rmtree(TEST_DIRECTORY)
 
 
@@ -30,6 +30,12 @@ def check_file_contains(chapter, *texts):
     md = contents_of_manuscript(chapter)
     for text in texts:
         assert_that(md, contains_string(text))
+
+
+def check_file_excludes(chapter, *texts):
+    md = contents_of_manuscript(chapter)
+    for text in texts:
+        assert_that(md, is_not(contains_string(text)))
 
 
 def check_image(image_name):
@@ -50,16 +56,11 @@ class ConverterTest(TestCase):
         check_file_contains('020-Chapter-One.md',
                             '\n\n\\newpage\n\n\n\n# Chapter One\n\n\n\nText for chapter one \n',
                             '# Author Guid')
+        check_file_excludes('020-Chapter-One.md',"don't")
         check_file_contains('Book.txt', '010-Introduction.md', '020-Chapter-One.md','030-Chapter-Two.md')
         check_image('road_sign.png')
 
     def convert_test_map(self, test_map):
         source = join(DATA_DIRECTORY, 'source')
-        config = TEST_DIRECTORY
         fs_filer = BookFiler(FSFiler(TEST_DIRECTORY))
-        # fs_filer = FSFiler(config)
         convert(os.path.join(source, test_map), fs_filer)
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -1,3 +1,5 @@
+from logzero import logger
+
 from fp2md.book.book_handlers import BookHandler, RootHandler, ChapterHandler, TopicHandler
 from fp2md.book.chapter_writer import ChapterWriter, BookFiler
 from fp2md.visitor import MapVisitor
@@ -5,10 +7,6 @@ from fp2md.node_handlers import Node
 
 
 class Author(MapVisitor):
-    ICONS_AND_TAGS = {'gohome': '{frontmatter}',
-                      'pencil': '{mainmatter}',
-    }
-
     def __init__(self, filer: BookFiler):
         MapVisitor.__init__(self)
         writer = ChapterWriter(filer)
@@ -17,21 +15,18 @@ class Author(MapVisitor):
         self.handlers = BookHandler.build(writer, RootHandler, ChapterHandler, TopicHandler)
 
     def start_converting(self, node: Node):
-        # print('converting %s' % node)
+        logger.debug('converting %s' % node)
         for handler in self.handlers:
             if handler.can_handle(node):
                 handler.start_converting(node)
                 return
-        raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth))
+        raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth)) # pragma: no cover
 
     def finish_converting(self, node):
         for handler in self.handlers:
             if handler.can_handle(node):
                 handler.finish_converting(node)
                 return
-        raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth))
-
-    def finished(self):
-        pass
+        raise ValueError('cannot handle node %s depth:%d' % (node.get('TEXT'), node.depth)) # pragma: no cover
 
 

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
+import logging
 import sys
 
+import logzero
+from logzero import logger
 
 from fp2md.book.author import Author
-from fp2md.filing import Filer, FSFiler, BookFiler
+from fp2md.filing import FSFiler, BookFiler
 from fp2md.helpers import read
 from fp2md.visitor import RawMap
 
 
 def convert(path, filer: BookFiler):
+    logzero.loglevel(logging.WARN)
+    logger.info('converting %s %s' % (path, filer.target_directory()))
     map = RawMap(read(path), path)
     Author(filer).visit(map)
 
@@ -21,8 +26,6 @@ def run_converter():
         target_dir = sys.argv[2]
     else:
         target_dir = None
-    # TODO: add logging
-    # print('converting %s %s' % (map_path, target_dir))
     convert(map_path, BookFiler(FSFiler(target_dir)))
 
 

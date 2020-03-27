@@ -45,8 +45,8 @@ class ChapterHandler(BookHandler):
 
     def start_converting(self, node: Node):
         icons = node.icons()
-        is_in_sample = 'tick' in icons
-        is_in_book = 'cross' not in icons
+        is_in_sample = 'button_ok' in icons
+        is_in_book = 'button_cancel' not in icons
         chapter = Chapter(node.get('TEXT'), self.chapter_number)
         self.writer.start_markdown_document(chapter, is_in_book, is_in_sample)
         self.convert_html_in(node)
