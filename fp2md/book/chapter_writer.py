@@ -52,14 +52,6 @@ class ChapterWriter:
     def append_heading(self, text: str, depth: int):
         self.current_document.append_heading(text, depth)
 
-    def add_markdown(self, link_text: str, directory: str):
-        self.append_text(self.read_map_link(directory, link_text))
-
-    @staticmethod
-    def read_map_link(directory, link_text):
-        file_source = os.path.join(directory, link_text)
-        text = read(file_source)
-        return text
 
     def append_code(self, code: str,  language: str):
         self.append_text('\n\n```%s\n' % language)

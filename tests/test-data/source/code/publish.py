@@ -7,3 +7,4 @@ class Greeter:
     # bye bye
     def farewell(self, name):
         print('Bye for now %s' % name)
+# that is all!

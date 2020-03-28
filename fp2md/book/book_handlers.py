@@ -126,6 +126,6 @@ class TopicHandler(BookHandler):
                 break
         for line_number, line in enumerate(code_lines):
             if line_number > start_line and end_re.search(line):
-                end_line = line_number
+                end_line = line_number + 1
                 break
         return '\n'.join(code_lines[start_line:end_line])

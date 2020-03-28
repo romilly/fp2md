@@ -1,6 +1,6 @@
 <map version="freeplane 1.5.9">
 <!--To view this file, download free mind mapping software Freeplane from http://freeplane.sourceforge.net -->
-<node TEXT="My&#xa;Book&#xa;of code" FOLDED="false" ID="ID_1329148213" CREATED="1585315967515" MODIFIED="1585316000230" STYLE="oval">
+<node TEXT="My&#xa;Book&#xa;of code" FOLDED="false" ID="ID_1329148213" CREATED="1585315967515" MODIFIED="1585333526595" STYLE="oval">
 <font SIZE="18"/>
 <hook NAME="MapStyle">
     <properties fit_to_viewport="false;" show_note_icons="true" show_icon_for_attributes="true"/>
@@ -123,6 +123,13 @@
 <edge COLOR="#00ff00"/>
 <node TEXT="publish.py" ID="ID_1536647149" CREATED="1585316813222" MODIFIED="1585322787494" LINK="code/publish.py">
 <attribute NAME="end" VALUE="Hello"/>
+</node>
+</node>
+<node TEXT="Chapter 4" POSITION="left" ID="ID_1821199210" CREATED="1585316735098" MODIFIED="1585333532606">
+<edge COLOR="#00ff00"/>
+<node TEXT="publish.py" ID="ID_1661724638" CREATED="1585316813222" MODIFIED="1585333573995" LINK="code/publish.py">
+<attribute NAME="end" VALUE="Hello"/>
+<attribute NAME="start" VALUE="class"/>
 </node>
 </node>
 </node>

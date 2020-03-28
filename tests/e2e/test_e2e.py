@@ -55,7 +55,7 @@ class ConverterTest(TestCase):
                             '\n\n\\newpage\n\n\n\n# Introduction\n\n', 'This is a test book')
         check_file_contains('020-Chapter-One.md',
                             '\n\n\\newpage\n\n\n\n# Chapter One\n\n\n\nText for chapter one \n',
-                            '# Author Guid')
+                            '# Author Guide')
         check_file_excludes('020-Chapter-One.md',"don't")
         check_file_contains('Book.txt', '010-Introduction.md', '020-Chapter-One.md','030-Chapter-Two.md')
         check_image('road_sign.png')
@@ -65,10 +65,12 @@ class ConverterTest(TestCase):
         self.convert_test_map(test_map)
         check_file_contains('000-Cover.md', 'title: My Book')
         check_file_contains('010-Chapter-1.md', 'python','# start here')
-        check_file_contains('020-Chapter-2.md', 'python')
+        check_file_contains('020-Chapter-2.md', 'python', '# that is all!')
         check_file_excludes('020-Chapter-2.md', '# start here')
-        check_file_contains('030-Chapter-3.md', 'python', '# start here', 'class')
+        check_file_contains('030-Chapter-3.md', 'python', '# start here', 'class', 'Hello')
         check_file_excludes('030-Chapter-3.md', '# bye bye')
+        check_file_contains('040-Chapter-4.md', 'python', 'class', 'Hello')
+        check_file_excludes('040-Chapter-4.md', '# start here', '# bye bye')
 
 
 
