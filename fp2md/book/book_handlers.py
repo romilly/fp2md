@@ -111,13 +111,13 @@ class TopicHandler(BookHandler):
 
     def get_code_span(self, node: Node):
         code = self.read_from_map_link(node)
-        start_re = node.get_attribute('start')
-        end_re = node.get_attribute('end')
-        if start_re is None and end_re is None:
+        start_text = node.get_attribute('start')
+        end_text = node.get_attribute('end')
+        if start_text is None and end_text is None: # we want it all!
             return code
         code_lines = code.split('\n')
-        start_re = re.compile(start_re or '') # '' matches anything
-        end_re = re.compile(end_re or '$^') # '$^' can't match
+        start_re = re.compile(start_text or '') # '' matches anything
+        end_re = re.compile(end_text or '$^') # '$^' can't ever match!
         start_line = 0
         end_line = len(code_lines)
         for line_number, line in enumerate(code_lines):
