@@ -140,7 +140,6 @@
 </html>
 </richcontent>
 </node>
-<node TEXT="authoring.md" ID="ID_1498518090" CREATED="1585333341681" MODIFIED="1585333341684" LINK="authoring.md"/>
 </node>
 <node TEXT="Ignored" POSITION="right" ID="ID_1752046508" CREATED="1585309785154" MODIFIED="1585310420777">
 <icon BUILTIN="button_cancel"/>

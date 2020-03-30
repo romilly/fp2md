@@ -56,7 +56,7 @@ class ChapterWriter:
     def append_code(self, code: str,  language: str):
         self.append_text('\n\n```%s\n' % language)
         self.append_text(code)
-        self.append_text('```\n')
+        self.append_text('\n```\n')
 
     def finish_document(self):
         self.filer.file_document(self.current_document.file_name(), self.current_document.contents())

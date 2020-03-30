@@ -3,7 +3,7 @@
 <node TEXT="My&#xa;Book&#xa;of code" FOLDED="false" ID="ID_1329148213" CREATED="1585315967515" MODIFIED="1585333526595" STYLE="oval">
 <font SIZE="18"/>
 <hook NAME="MapStyle">
-    <properties fit_to_viewport="false;" show_note_icons="true" show_icon_for_attributes="true"/>
+    <properties show_icon_for_attributes="true" fit_to_viewport="false;" show_note_icons="true"/>
 
 <map_styles>
 <stylenode LOCALIZED_TEXT="styles.root_node" STYLE="oval" UNIFORM_SHAPE="true" VGAP_QUANTITY="24.0 pt">
@@ -109,7 +109,6 @@
     </p>
   </body>
 </html>
-
 </richcontent>
 </node>
 </node>
@@ -127,9 +126,9 @@
 </node>
 <node TEXT="Chapter 4" POSITION="left" ID="ID_1821199210" CREATED="1585316735098" MODIFIED="1585333532606">
 <edge COLOR="#00ff00"/>
-<node TEXT="publish.py" ID="ID_1661724638" CREATED="1585316813222" MODIFIED="1585333573995" LINK="code/publish.py">
+<node TEXT="publish.py" ID="ID_1661724638" CREATED="1585316813222" MODIFIED="1585571782928" LINK="code/publish.py">
 <attribute NAME="end" VALUE="Hello"/>
-<attribute NAME="start" VALUE="class"/>
+<attribute NAME="start" VALUE="def greet\("/>
 </node>
 </node>
 </node>

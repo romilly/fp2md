@@ -63,14 +63,13 @@ class ConverterTest(TestCase):
     def test_handles_code_spans(self):
         test_map = 'MyBookOfCode.mm'
         self.convert_test_map(test_map)
-        check_file_contains('000-Cover.md', 'title: My Book')
         check_file_contains('010-Chapter-1.md', 'python','# start here')
         check_file_contains('020-Chapter-2.md', 'python', '# that is all!')
         check_file_excludes('020-Chapter-2.md', '# start here')
         check_file_contains('030-Chapter-3.md', 'python', '# start here', 'class', 'Hello')
         check_file_excludes('030-Chapter-3.md', '# bye bye')
-        check_file_contains('040-Chapter-4.md', 'python', 'class', 'Hello')
-        check_file_excludes('040-Chapter-4.md', '# start here', '# bye bye')
+        check_file_contains('040-Chapter-4.md', 'python', 'greet', 'Hello')
+        check_file_excludes('040-Chapter-4.md', 'class', '# start here', '# bye bye')
 
 
 
