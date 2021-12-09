@@ -10,9 +10,10 @@ setuptools.setup(
     version="0.1.0",
     author="Romilly Cocking",
     author_email="romilly.cocking@gmail.com",
-    description="Convert Freplane mindmap files to Markdown",
+    description="Convert Freeplane mindmap files to Markdown",
     long_description=long_description,
     long_description_content_type="text/markdown",
+    package_dir="src",
     url="https://github.com/romilly/fp2md",
     packages=setuptools.find_packages(),
     classifiers=[

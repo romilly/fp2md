@@ -2,15 +2,16 @@ import unittest
 
 from hamcrest import assert_that, contains_string, has_key
 
+from filing.filers import MockFiler
 from fp2md.book.author import Author
-from fp2md.filing import MockFiler, BookFiler
+from fp2md.filing import BookStructure
 from fp2md.visitor import RawMap
 
 
 class AuthorTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.mock_filer = MockFiler('foo')
-        self.author = Author(BookFiler(self.mock_filer))
+        self.author = Author(self.mock_filer)
 
     def test_files_chapters(self):
         contents = """

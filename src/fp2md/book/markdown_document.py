@@ -26,6 +26,8 @@ class MarkdownDocument(ABC):
         self.append_text('\n\n\\newpage\n\n')
 
     def append_heading(self, text: str, depth: int):
+        if text is None:
+            print('ouch!')
         if len(text) > 0:
             self.append_text(self.heading(text, depth))
 

@@ -1,13 +1,14 @@
 from logzero import logger
 
+from filing.filers import Filer
 from fp2md.book.book_handlers import BookHandler, RootHandler, ChapterHandler, TopicHandler
-from fp2md.book.chapter_writer import ChapterWriter, BookFiler
+from fp2md.book.chapter_writer import ChapterWriter, BookStructure
 from fp2md.visitor import MapVisitor
 from fp2md.node_handlers import Node
 
 
 class Author(MapVisitor):
-    def __init__(self, filer: BookFiler):
+    def __init__(self, filer: Filer):
         MapVisitor.__init__(self)
         writer = ChapterWriter(filer)
         self.at_first_chapter = True

@@ -1,7 +1,5 @@
 [run]
-source =
-    fp2md
-    tests
+source = fp2md
 
 [report]
 exclude_lines =

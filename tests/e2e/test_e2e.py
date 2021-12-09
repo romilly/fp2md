@@ -1,13 +1,13 @@
 import os
 import shutil
 from unittest import TestCase
-import unittest
 from hamcrest import assert_that, contains_string, is_not
 from convert import convert
 from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
-from fp2md.filing import FSFiler, BookFiler
+from filing.filers import FSFiler
+from fp2md.filing import BookStructure
 
 DATA_DIRECTORY = 'tests/test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
@@ -71,12 +71,16 @@ class ConverterTest(TestCase):
         check_file_contains('040-Chapter-4.md', 'python', 'greet', 'Hello')
         check_file_excludes('040-Chapter-4.md', 'class', '# start here', '# bye bye')
 
+    def test_handles_real_map(self):
+        test_map = 'BrainRules.mm'
+        self.convert_test_map(test_map)
 
 
     @staticmethod
     def convert_test_map(test_map):
         source = join(DATA_DIRECTORY, 'source')
-        fs_filer = BookFiler(FSFiler(TEST_DIRECTORY))
-        convert(os.path.join(source, test_map), fs_filer)
+        fs_filer = FSFiler(TEST_DIRECTORY)
+        filer = BookStructure(fs_filer)
+        convert(os.path.join(source, test_map), filer, fs_filer)
 
 

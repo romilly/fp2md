@@ -2,20 +2,21 @@ import os
 from xml.etree.ElementTree import tostring
 from html2text import HTML2Text
 
+from filing.filers import Filer
 from fp2md.book.markdown_document import MarkdownDocument
-from fp2md.filing import BookFiler
-from fp2md.helpers import read
+from fp2md.filing import BookStructure
 
 
 class ChapterWriter:
-    def __init__(self, filer: BookFiler):
+    def __init__(self, filer: Filer):
+        self.book_structure = BookStructure(filer)
         self.filer = filer
         self.html_converter = HTML2Text(out=self.append_text)
         self.current_document = None
         self.has_front_matter = False
         self.book_chapters = []
         self.sample_chapters = []
-        self.filer.create_dirs()
+        self.filer.create_dirs(*self.book_structure.dirs())
 
     def append_text(self, text):
         self.current_document.append_text(text)
@@ -32,9 +33,9 @@ class ChapterWriter:
 
     def list_chapters(self):
         book_location = 'Book.txt'
-        self.filer.file_document(book_location, '\n'.join(self.book_chapters))
+        self.book_structure.file_document(book_location, '\n'.join(self.book_chapters))
         sample_location = 'Sample.txt'
-        self.filer.file_document(sample_location, '\n'.join(self.sample_chapters))
+        self.book_structure.file_document(sample_location, '\n'.join(self.sample_chapters))
 
     def add_converted_html(self, html):
         if html is not None and len(html):
@@ -43,14 +44,15 @@ class ChapterWriter:
 
     def add_image(self, link_text: str, directory: str, node_text: str, width):
         file_source = os.path.join(directory, link_text)
-        self.filer.copy_image(file_source, os.path.basename(link_text))
+        self.filer.copy_file(file_source, self.book_structure.image_path(os.path.basename(link_text)))
         decoration = '{ width=%s }' % width if width else '{ width=75% }'
         self.current_document.append_image_link(node_text,
-                                                self.filer.relative_image_location(link_text),
+                                                self.book_structure.relative_image_location(link_text),
                                                 decoration)
 
     def append_heading(self, text: str, depth: int):
-        self.current_document.append_heading(text, depth)
+        if text is not None:
+            self.current_document.append_heading(text, depth)
 
 
     def append_code(self, code: str,  language: str):
@@ -59,4 +61,4 @@ class ChapterWriter:
         self.append_text('\n```\n')
 
     def finish_document(self):
-        self.filer.file_document(self.current_document.file_name(), self.current_document.contents())
+        self.book_structure.file_document(self.current_document.file_name(), self.current_document.contents())

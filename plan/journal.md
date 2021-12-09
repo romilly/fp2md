@@ -4,15 +4,15 @@ Time to tidy this up and extend it a little.
 
 I will stop supporting Python2.7, which is reaching its end of life.
 
-I also need to fix a bug which cropped up when reusing some of the code in another project,
+I also need to fix a bug which cropped up when reusing code in another project,
 which I will support by creating some extra unit and e2e (end-to-end) tests.
 
 
 ## Saturday 24 August 2019
 
-I'm not sure why I created a copy script rather than copying image files to the target direcory.
+I'm not sure why I created a copy script rather than copying image files to the target directory.
 
-I will replace the script generation bu code that copies.
+I will replace the script generation by code that copies.
 
 Before that I will set up some simpler tests with their associated maps.
 
@@ -66,7 +66,7 @@ After that, check resource links.
 
 Back after Xmas.
 
-Resources: priority is to look for image files cited in markdown and missing from the resources directory.
+Resources: priority is to look for image files cited in markdown and missing from the `resources` directory.
 
 But first: symlink from `~/bin` to `map_diff.py`
 
@@ -147,5 +147,17 @@ Today:
 Today:
 1. ~~Go for 100% test coverage~~
 1. Add first/last segment selection for code
-1. Modify script so it takes a project root and path to map.
-1. Set up a new PyCharm external task so I can just click on a file and build a book.
+1. Modify script so that it takes a project root and path to map.
+1. Set up a new PyCharm external task so that I can just click on a file and build a book.
+
+
+## Saturday 16 October 2021
+
+I'm exploring the use of fp2md to turn mind maps into markdown for import into Roam.
+
+The first map I tried hit a problem because it has a node with a title and details, 
+in which case the node has no text but does have rich content.
+
+I've worked around that, but now the code has created a multi-chapter book.
+
+I will need to adapt the code quite a bit, so it's a proper project which needs to be scheduled.

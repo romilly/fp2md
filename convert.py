@@ -5,15 +5,16 @@ import sys
 import logzero
 from logzero import logger
 
+from filing.filers import FSFiler, Filer
 from fp2md.book.author import Author
-from fp2md.filing import FSFiler, BookFiler
+from fp2md.filing import BookStructure
 from fp2md.helpers import read
 from fp2md.visitor import RawMap
 
 
-def convert(path, filer: BookFiler):
+def convert(path, book_structure: BookStructure, filer: Filer):
     logzero.loglevel(logging.WARN)
-    logger.info('converting %s %s' % (path, filer.target_directory()))
+    logger.info('converting %s %s' % (path, book_structure.target_directory()))
     map = RawMap(read(path), path)
     Author(filer).visit(map)
 
@@ -26,7 +27,8 @@ def run_converter():
         target_dir = sys.argv[2]
     else:
         target_dir = None
-    convert(map_path, BookFiler(FSFiler(target_dir)))
+    fs_filer = FSFiler(target_dir)
+    convert(map_path, BookStructure(fs_filer), fs_filer)
 
 
 if __name__ == '__main__':
