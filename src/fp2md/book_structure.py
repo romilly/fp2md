@@ -9,8 +9,9 @@ class BookStructure:
     IMAGES = os.path.join(RESOURCES, 'images')
     CODE = os.path.join(RESOURCES, 'code')
 
-    def __init__(self, filer: Filer):
-        self.filer = filer
+    # def __init__(self, filer: Filer=None):
+    #     # self.filer = filer
+    #     pass
 
     def chapter_path(self, file_name: str):
         return os.path.join(self.MANUSCRIPT, file_name)

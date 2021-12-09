@@ -9,7 +9,7 @@ from fp2md.book_structure import BookStructure
 
 class ChapterWriter:
     def __init__(self, filer: Filer):
-        self.book_structure = BookStructure(filer)
+        self.book_structure = BookStructure()
         self.filer = filer
         self.html_converter = HTML2Text(out=self.append_text)
         self.current_document = None

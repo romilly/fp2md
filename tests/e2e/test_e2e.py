@@ -80,7 +80,6 @@ class ConverterTest(TestCase):
     def convert_test_map(test_map):
         source = join(DATA_DIRECTORY, 'source')
         fs_filer = FSFiler(TEST_DIRECTORY)
-        filer = BookStructure(fs_filer)
         convert(os.path.join(source, test_map), fs_filer)
 
 
