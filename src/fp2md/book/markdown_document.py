@@ -34,14 +34,38 @@ class MarkdownDocument(ABC):
     def append_image_link(self, node_text, location, decoration):
         self.append_text('\n\n![%s](%s)%s\n\n' % (node_text, location, decoration))
 
+    # @abstractmethod
+    # def file_name(self):
+    #     pass
+
+
+class Document(ABC):
+    def __init__(self):
+        self.document = MarkdownDocument()
+
+    def append_text(self, text):
+        self.document.append_text(text)
+
+    def append_heading(self, text, depth):
+        self.document.append_heading(text, depth)
+
+    def append_image_link(self,node_text, location, decoration):
+        self.document.append_image_link(node_text, location, decoration)
+
+    def contents(self):
+        return self.document.contents()
+
+    def new_page(self):
+        self.document.new_page()
+
     @abstractmethod
     def file_name(self):
         pass
 
 
-class Cover(MarkdownDocument):
+class Cover(Document):
     def __init__(self, title, author):
-        MarkdownDocument.__init__(self)
+        Document.__init__(self)
         rendered = datetime.now().strftime('%A %d %B - %I:%M:%S %p')
         self.append_text('---\n')
         self.append_text('fontfamily: FiraSans\n')
@@ -55,9 +79,9 @@ class Cover(MarkdownDocument):
         return '000-Cover.md'
 
 
-class Chapter(MarkdownDocument):
+class Chapter(Document):
     def __init__(self, title: str, chapter_number: int):
-        MarkdownDocument.__init__(self)
+        Document.__init__(self)
         self.title = title
         self.chapter_number = chapter_number
         self.new_page()

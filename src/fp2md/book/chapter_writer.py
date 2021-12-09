@@ -3,7 +3,7 @@ from xml.etree.ElementTree import tostring
 from html2text import html2text
 
 from filing.filers import Filer
-from fp2md.book.markdown_document import MarkdownDocument
+from fp2md.book.markdown_document import MarkdownDocument, Document
 from fp2md.book_structure import BookStructure
 
 
@@ -11,7 +11,6 @@ class ChapterWriter:
     def __init__(self, filer: Filer):
         self.book_structure = BookStructure()
         self.filer = filer
-        # self.html_converter = HTML2Text(out=self.append_text)
         self.current_document = None
         self.has_front_matter = False
         self.book_chapters = []
@@ -21,7 +20,7 @@ class ChapterWriter:
     def append_text(self, text):
         self.current_document.append_text(text)
 
-    def start_markdown_document(self, document: MarkdownDocument, is_in_book=True, is_in_sample=False):
+    def start_markdown_document(self, document: Document, is_in_book=True, is_in_sample=False):
         self.current_document = document
         if is_in_sample:
             self.sample_chapters.append(document.file_name())
@@ -50,7 +49,6 @@ class ChapterWriter:
     def append_heading(self, text: str, depth: int):
         if text is not None:
             self.current_document.append_heading(text, depth)
-
 
     def append_code(self, code: str,  language: str):
         self.append_text('\n\n```%s\n' % language)
