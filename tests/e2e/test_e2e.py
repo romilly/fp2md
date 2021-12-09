@@ -7,7 +7,6 @@ from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
 from filing.filers import FSFiler
-from fp2md.book_structure import BookStructure
 
 DATA_DIRECTORY = 'tests/test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
@@ -52,9 +51,9 @@ class ConverterTest(TestCase):
         self.convert_test_map(test_map)
         check_file_contains('000-Cover.md', 'title: My Book')
         check_file_contains('010-Introduction.md',
-                            '\n\n\\newpage\n\n\n\n# Introduction\n\n', 'This is a test book')
+                            '\n\n\\newpage\n\n\n# Introduction\n\n', 'This is a test book')
         check_file_contains('020-Chapter-One.md',
-                            '\n\n\\newpage\n\n\n\n# Chapter One\n\nText for chapter one\n',
+                            '\n\n\\newpage\n\n\n# Chapter One\n\nText for chapter one\n',
                             '# Author Guide')
         check_file_excludes('020-Chapter-One.md',"don't")
         check_file_contains('Book.txt', '010-Introduction.md', '020-Chapter-One.md','030-Chapter-Two.md')

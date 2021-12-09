@@ -59,6 +59,7 @@ class ChapterWriter:
     def finish_document(self):
         self.filer.file(self.book_structure.chapter_path(self.current_document.file_name()),
                         self.current_document.contents())
+        self.current_document.close()
 
 
 def convert_html2text(element):

@@ -1,42 +1,10 @@
 import string
 from abc import ABC, abstractmethod
 from datetime import datetime
-from io import StringIO
+
+from markdown_builder.document import MarkdownDocument
 
 TABLE = str.maketrans('', '', string.punctuation)
-
-
-class MarkdownDocument(ABC):
-    def __init__(self):
-        self._contents = StringIO()
-
-    def append_text(self, text: str):
-        self._contents.write(text)
-
-    @staticmethod
-    def heading(text: str, depth: int):
-        return '\n\n%s %s\n\n' % (((1 + depth) * '#'), text)
-
-    def contents(self):
-        result = self._contents.getvalue()
-        self._contents.close()
-        return result
-
-    def new_page(self):
-        self.append_text('\n\n\\newpage\n\n')
-
-    def append_heading(self, text: str, depth: int):
-        if text is None:
-            print('ouch!')
-        if len(text) > 0:
-            self.append_text(self.heading(text, depth))
-
-    def append_image_link(self, node_text, location, decoration):
-        self.append_text('\n\n![%s](%s)%s\n\n' % (node_text, location, decoration))
-
-    # @abstractmethod
-    # def file_name(self):
-    #     pass
 
 
 class Document(ABC):
@@ -47,10 +15,13 @@ class Document(ABC):
         self.document.append_text(text)
 
     def append_heading(self, text, depth):
-        self.document.append_heading(text, depth)
+        self.document.append_heading(text+'\n', 1+depth)
 
     def append_image_link(self,node_text, location, decoration):
         self.document.append_image_link(node_text, location, decoration)
+
+    def close(self):
+        self.document.close()
 
     def contents(self):
         return self.document.contents()
