@@ -7,7 +7,7 @@ from lxml.etree import Element
 from fp2md.book.chapter_writer import ChapterWriter
 from fp2md.book.markdown_document import Cover, Chapter
 from fp2md.helpers import read
-from fp2md.node_handlers import NodeHandler, Node
+from fp2md.node_handlers import NodeHandler
 
 
 class BookHandler(NodeHandler, ABC):
@@ -90,7 +90,7 @@ class TopicHandler(BookHandler):
         self.convert_html_in(node)
         self.handle_link(node)
 
-    def can_handle(self, node: Node, depth: int):
+    def can_handle(self, node: Element, depth: int):
         return depth > 1
 
     def handle_link(self, node):
@@ -113,7 +113,7 @@ class TopicHandler(BookHandler):
             self.writer.append_text(self.read_from_map_link(node))
         return
 
-    def finish_converting(self, node: Node, depth: int):
+    def finish_converting(self, node: Element, depth: int):
         pass
 
     def new_page(self):

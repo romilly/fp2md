@@ -3,7 +3,6 @@ from abc import ABC, abstractmethod
 from lxml import etree
 from lxml.etree import Element
 
-from fp2md.node_handlers import Node
 
 
 class RawMap:
@@ -13,9 +12,6 @@ class RawMap:
 
     def map_directory(self):
         return os.path.split(self.map_location)[0]
-
-# TODO: get rid of Node
-
 
 class MapVisitor(ABC):
 
