@@ -14,11 +14,11 @@ class Node:
     def get(self, name):
         return self.map_node.get(name)
 
-    def get_attribute(self, name):
-        attributes = self.map_node.xpath('attribute[@NAME="%s"]' % name)
-        if len(attributes) == 0:
-            return None
-        return attributes[0].get('VALUE')
+    # def get_attribute(self, name):
+    #     attributes = self.map_node.xpath('attribute[@NAME="%s"]' % name)
+    #     if len(attributes) == 0:
+    #         return None
+    #     return attributes[0].get('VALUE')
 
     def icons(self):
         result = []
@@ -30,14 +30,15 @@ class Node:
 
 
 class NodeHandler(ABC):
+
     @abstractmethod
-    def can_handle(self, node:Node):
+    def can_handle(self, node: Element, depth: int):
         pass
 
     @abstractmethod
-    def start_converting(self, node: Node):
+    def start_converting(self, node: Element, depth: int):
         pass
 
     @abstractmethod
-    def finish_converting(self, node: Node):
+    def finish_converting(self, node: Element, depth: int):
         pass

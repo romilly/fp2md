@@ -10,7 +10,7 @@ from fp2md.visitor import RawMap
 class AuthorTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.mock_filer = MockFiler('foo')
-        self.author = Author(self.mock_filer)
+        self.author = Author(self.mock_filer, '')
 
     def test_files_chapters(self):
         contents = """

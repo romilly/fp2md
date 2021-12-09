@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import logging
+import os
 import sys
 
 import logzero
@@ -15,7 +16,7 @@ def convert(path, filer: Filer):
     logzero.loglevel(logging.WARN)
     logger.info('converting %s %s' % (path, filer.target_directory))
     map = RawMap(read(path), path)
-    Author(filer).visit(map)
+    Author(filer, os.path.dirname(path)).visit(map)
 
 
 def run_converter():

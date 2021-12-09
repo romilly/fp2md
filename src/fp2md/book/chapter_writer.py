@@ -3,14 +3,15 @@ from xml.etree.ElementTree import tostring
 from html2text import html2text
 
 from filing.filers import Filer
-from fp2md.book.markdown_document import MarkdownDocument, Document
+from fp2md.book.markdown_document import Document
 from fp2md.book_structure import BookStructure
 
 
 class ChapterWriter:
-    def __init__(self, filer: Filer):
+    def __init__(self, filer: Filer, map_directory: str):
         self.book_structure = BookStructure()
         self.filer = filer
+        self.map_directory = map_directory
         self.current_document = None
         self.has_front_matter = False
         self.book_chapters = []
