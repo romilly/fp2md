@@ -7,7 +7,6 @@ from os.path import normpath
 class Filer(ABC):
 
     def __init__(self, target_directory: str):
-        # self.directory_config = directory_config
         self.target_directory = target_directory
 
     @abstractmethod
@@ -56,8 +55,8 @@ class MockFiler(Filer):
         Filer.__init__(self, target_directory)
         self._contents = {}
 
-    def file(self, file_name, contents: str):
-        self._contents[file_name] = contents
+    def file(self, file_path, contents: str):
+        self._contents[file_path] = contents
 
     def contents(self):
         return self._contents

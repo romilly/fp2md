@@ -1,6 +1,6 @@
 import os
 from xml.etree.ElementTree import tostring
-from html2text import HTML2Text
+from html2text import html2text
 
 from filing.filers import Filer
 from fp2md.book.markdown_document import MarkdownDocument
@@ -11,7 +11,7 @@ class ChapterWriter:
     def __init__(self, filer: Filer):
         self.book_structure = BookStructure()
         self.filer = filer
-        self.html_converter = HTML2Text(out=self.append_text)
+        # self.html_converter = HTML2Text(out=self.append_text)
         self.current_document = None
         self.has_front_matter = False
         self.book_chapters = []
@@ -37,8 +37,7 @@ class ChapterWriter:
 
     def add_converted_html(self, html):
         if html is not None and len(html):
-            html_text = tostring(html).decode('utf-8')
-            self.html_converter.handle(html_text)
+            self.current_document.append_text(convert_html2text(html))
 
     def add_image(self, link_text: str, directory: str, node_text: str, width):
         file_source = os.path.join(directory, link_text)
@@ -61,3 +60,7 @@ class ChapterWriter:
     def finish_document(self):
         self.filer.file(self.book_structure.chapter_path(self.current_document.file_name()),
                         self.current_document.contents())
+
+
+def convert_html2text(element):
+    return html2text(tostring(element).decode('utf-8'))

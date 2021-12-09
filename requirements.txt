@@ -1,0 +1,4 @@
+logzero~=1.7.0
+html2text~=2020.1.16
+lxml~=4.6.4
+setuptools~=59.5.0
