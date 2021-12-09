@@ -4,7 +4,6 @@ from hamcrest import assert_that, contains_string, has_key
 
 from filing.filers import MockFiler
 from fp2md.book.author import Author
-from fp2md.visitor import RawMap
 
 
 class AuthorTestCase(unittest.TestCase):
@@ -22,8 +21,7 @@ class AuthorTestCase(unittest.TestCase):
                     <node TEXT='Interesting stuff'/>
                 </node>
             </map>"""
-        map = RawMap(contents, '')
-        self.author.visit(map)
+        self.author.visit(contents)
         self.assertEqual(5, len(self.mock_filer.contents()))
         contents = self.mock_filer.contents()['manuscript/010-Introduction.md']
         assert_that(contents, contains_string('# Introduction'))
@@ -41,8 +39,7 @@ class AuthorTestCase(unittest.TestCase):
                     </node>
                 </node>
             </map>"""
-        map = RawMap(contents, '')
-        self.author.visit(map)
+        self.author.visit(contents)
         intro = self.mock_filer.contents()['manuscript/010-Introduction.md']
         assert_that(intro, contains_string('[Romilly](resources/images/author.jpg)'))
         assert_that(self.mock_filer.contents(), has_key('manuscript/resources/images/author.jpg'))

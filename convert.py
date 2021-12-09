@@ -9,14 +9,13 @@ from logzero import logger
 from filing.filers import FSFiler, Filer
 from fp2md.book.author import Author
 from fp2md.helpers import read
-from fp2md.visitor import RawMap
+
 
 
 def convert(path, filer: Filer):
     logzero.loglevel(logging.WARN)
     logger.info('converting %s %s' % (path, filer.target_directory))
-    map = RawMap(read(path), path)
-    Author(filer, os.path.dirname(path)).visit(map)
+    Author(filer, os.path.dirname(path)).visit(read(path))
 
 
 def run_converter():

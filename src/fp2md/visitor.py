@@ -1,22 +1,12 @@
-import os
 from abc import ABC, abstractmethod
 from lxml import etree
 from lxml.etree import Element
 
 
-
-class RawMap:
-    def __init__(self, map_contents: str, map_location: str):
-        self.map_contents = map_contents
-        self.map_location = map_location
-
-    def map_directory(self):
-        return os.path.split(self.map_location)[0]
-
 class MapVisitor(ABC):
 
-    def visit(self, raw_map: RawMap):
-        fm = etree.XML(raw_map.map_contents)
+    def visit(self, map_contents):
+        fm = etree.XML(map_contents)
         root = fm.find('node')
         self.visit_node(root)
 
