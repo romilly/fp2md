@@ -5,7 +5,7 @@ from abc import ABC
 from lxml.etree import Element
 
 from fp2md.book.chapter_writer import ChapterWriter
-from fp2md.book.markdown_document import Cover, Chapter
+from fp2md.book.document import Cover, Chapter
 from fp2md.helpers import read
 from fp2md.node_handlers import NodeHandler
 

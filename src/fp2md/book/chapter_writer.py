@@ -3,7 +3,7 @@ from xml.etree.ElementTree import tostring
 from html2text import html2text
 
 from filing.filers import Filer
-from fp2md.book.markdown_document import Document
+from fp2md.book.document import Document
 from fp2md.book_structure import BookStructure
 
 
