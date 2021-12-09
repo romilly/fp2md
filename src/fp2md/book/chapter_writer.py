@@ -4,7 +4,7 @@ from html2text import HTML2Text
 
 from filing.filers import Filer
 from fp2md.book.markdown_document import MarkdownDocument
-from fp2md.filing import BookStructure
+from fp2md.book_structure import BookStructure
 
 
 class ChapterWriter:
@@ -32,10 +32,8 @@ class ChapterWriter:
         self.current_document.new_page()
 
     def list_chapters(self):
-        book_location = 'Book.txt'
-        self.book_structure.file_document(book_location, '\n'.join(self.book_chapters))
-        sample_location = 'Sample.txt'
-        self.book_structure.file_document(sample_location, '\n'.join(self.sample_chapters))
+        self.filer.file(self.book_structure.book_location(), '\n'.join(self.book_chapters))
+        self.filer.file(self.book_structure.sample_location(), '\n'.join(self.sample_chapters))
 
     def add_converted_html(self, html):
         if html is not None and len(html):
@@ -61,4 +59,5 @@ class ChapterWriter:
         self.append_text('\n```\n')
 
     def finish_document(self):
-        self.book_structure.file_document(self.current_document.file_name(), self.current_document.contents())
+        self.filer.file(self.book_structure.chapter_path(self.current_document.file_name()),
+                        self.current_document.contents())

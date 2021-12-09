@@ -7,7 +7,7 @@ from os.path import join, exists, isfile
 
 # As an end-to-end test, this needs to muck about with the file system.:(
 from filing.filers import FSFiler
-from fp2md.filing import BookStructure
+from fp2md.book_structure import BookStructure
 
 DATA_DIRECTORY = 'tests/test-data'
 TEST_DIRECTORY = join(DATA_DIRECTORY,'generated')
@@ -81,6 +81,6 @@ class ConverterTest(TestCase):
         source = join(DATA_DIRECTORY, 'source')
         fs_filer = FSFiler(TEST_DIRECTORY)
         filer = BookStructure(fs_filer)
-        convert(os.path.join(source, test_map), filer, fs_filer)
+        convert(os.path.join(source, test_map), fs_filer)
 
 

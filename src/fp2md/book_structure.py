@@ -12,9 +12,8 @@ class BookStructure:
     def __init__(self, filer: Filer):
         self.filer = filer
 
-    def file_document(self, file_name: str, text: str):
-        path = os.path.join(self.MANUSCRIPT, file_name)
-        self.filer.file(path, text)
+    def chapter_path(self, file_name: str):
+        return os.path.join(self.MANUSCRIPT, file_name)
 
     def image_path(self, target_file_name):
         return os.path.join(self.MANUSCRIPT, self.IMAGES,target_file_name)
@@ -23,8 +22,12 @@ class BookStructure:
         return os.path.join(self.IMAGES,
                             os.path.basename(link_text))
 
-    def target_directory(self):
-        return self.filer.target_directory
-
     def dirs(self):
-        return list(os.path.join(self.MANUSCRIPT, directory) for directory in [self.RESOURCES, self.IMAGES, self.CODE])
+        return list(os.path.join(self.MANUSCRIPT, directory)
+                    for directory in [self.RESOURCES, self.IMAGES, self.CODE])
+
+    def sample_location(self):
+        return self.chapter_path('Sample.txt')
+
+    def book_location(self):
+        return self.chapter_path('Book.txt')

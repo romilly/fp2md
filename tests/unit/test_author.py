@@ -4,7 +4,6 @@ from hamcrest import assert_that, contains_string, has_key
 
 from filing.filers import MockFiler
 from fp2md.book.author import Author
-from fp2md.filing import BookStructure
 from fp2md.visitor import RawMap
 
 
